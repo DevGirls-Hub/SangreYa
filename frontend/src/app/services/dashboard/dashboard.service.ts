@@ -11,7 +11,7 @@ export class DashboardService {
 
     private http = inject(HttpClient);
 
-    private apiUrl = 'http://127.0.0.1:8000/dashboard/';
+    private apiUrl = 'https://irinap34.pythonanywhere.com/dashboard/';
 
     obtenerDashboard(): Observable<Dashboard> {
         return this.http.get<Dashboard>(this.apiUrl);

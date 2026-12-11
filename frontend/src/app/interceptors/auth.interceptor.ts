@@ -29,7 +29,7 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
                     return throwError(() => error);
                 }
 
-                return http.post<any>('http://127.0.0.1:8000/api/token/refresh/', { refresh: refreshToken }).pipe(
+                return http.post<any>('https://irinap34.pythonanywhere.com/api/token/refresh/', { refresh: refreshToken }).pipe(
                     switchMap((response) => {
                         localStorage.setItem('access_token', response.access);
                         if (response.refresh) {

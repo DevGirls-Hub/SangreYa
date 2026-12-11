@@ -8,7 +8,7 @@ import { Usuario } from '../../models/usuario.model';
 })
 export class UsuarioService {
 
-  private apiUrl = 'http://127.0.0.1:8000/usuarios/';
+  private apiUrl = 'https://irinap34.pythonanywhere.com/usuarios/';
 
   constructor(private http: HttpClient) {}
 
