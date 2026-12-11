@@ -1,0 +1,98 @@
+<div class="overlay" (click)="cerrar.emit()">
+  <div class="usuario-modal" (click)="$event.stopPropagation()">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+      @if (modo === 'ver')     { <h2>Detalle del usuario</h2> }
+      @if (modo === 'editar')  { <h2>Editar usuario</h2> }
+      @if (modo === 'eliminar'){ <h2>Eliminar usuario</h2> }
+      <button class="btn-cerrar" (click)="cerrar.emit()">✕</button>
+    </div>
+
+    <!-- MODO VER -->
+    @if (modo === 'ver' && usuario) {
+      <div class="modal-body">
+        <div class="campo"><span>Nombre</span><p>{{ usuario.nombre }} {{ usuario.apellido }}</p></div>
+        <div class="campo"><span>Email</span><p>{{ usuario.email }}</p></div>
+        <div class="campo"><span>DNI</span><p>{{ usuario.dni }}</p></div>
+        <div class="campo"><span>Fecha de nacimiento</span><p>{{ usuario.fecha_nacimiento }}</p></div>
+        <div class="campo"><span>Fecha de registro</span><p>{{ usuario.fecha_registro }}</p></div>
+      </div>
+    }
+
+    <!-- MODO EDITAR -->
+    @if (modo === 'editar') {
+      <form [formGroup]="editForm" (ngSubmit)="guardar()" class="modal-body">
+        <div class="campo">
+          <label>Nombre</label>
+          <input type="text" formControlName="nombre">
+          @if (editForm.get('nombre')?.invalid && editForm.get('nombre')?.touched) {
+            <small class="error">El nombre es obligatorio.</small>
+          }
+        </div>
+        <div class="campo">
+          <label>Apellido</label>
+          <input type="text" formControlName="apellido">
+          @if (editForm.get('apellido')?.invalid && editForm.get('apellido')?.touched) {
+            <small class="error">El apellido es obligatorio.</small>
+          }
+        </div>
+        <div class="campo">
+          <label>Email</label>
+          <input type="email" formControlName="email">
+          @if (editForm.get('email')?.invalid && editForm.get('email')?.touched) {
+            @if (editForm.get('email')?.errors?.['required']) {
+              <small class="error">El correo electrónico es obligatorio.</small>
+            }
+            @if (editForm.get('email')?.errors?.['email']) {
+              <small class="error">El correo electrónico no es válido.</small>
+            }
+          }
+        </div>
+        <div class="campo">
+          <label>DNI</label>
+          <input type="text" formControlName="dni">
+          @if (editForm.get('dni')?.invalid && editForm.get('dni')?.touched) {
+            <small class="error">El DNI es obligatorio.</small>
+          }
+        </div>
+        <div class="campo">
+          <label>Fecha de nacimiento</label>
+          <input type="date" formControlName="fecha_nacimiento">
+          @if (editForm.get('fecha_nacimiento')?.invalid && editForm.get('fecha_nacimiento')?.touched) {
+            <small class="error">La fecha de nacimiento es obligatoria.</small>
+          }
+          @if (advertenciaFechaNacimiento()) {
+            <small class="advertencia-edad">{{ advertenciaFechaNacimiento() }}</small>
+          }
+        </div>
+        @if (error) { <p class="error">{{ error }}</p> }
+        <div class="modal-footer">
+          <button type="button" class="btn-cancelar" (click)="cerrar.emit()">Cancelar</button>
+          <button type="submit" class="btn-guardar" [disabled]="cargando">
+            {{ cargando ? 'Guardando...' : 'Guardar cambios' }}
+          </button>
+        </div>
+      </form>
+    }
+
+    <!-- MODO ELIMINAR -->
+    @if (modo === 'eliminar' && usuario) {
+      <div class="modal-body">
+        <p class="advertencia">
+          ¿Querés eliminar a
+          <strong>{{ usuario.nombre }} {{ usuario.apellido }}</strong>?
+          Esta acción no se puede deshacer.
+        </p>
+        @if (error) { <p class="error">{{ error }}</p> }
+        <div class="modal-footer">
+          <button class="btn-cancelar" (click)="cerrar.emit()">Cancelar</button>
+          <button class="btn-eliminar" (click)="confirmarEliminar()" [disabled]="cargando">
+            {{ cargando ? 'Eliminando...' : 'Sí, eliminar' }}
+          </button>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

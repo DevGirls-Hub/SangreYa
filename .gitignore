@@ -1,0 +1,28 @@
+# Entornos virtuales
+venv/
+.venv/
+env/
+.env
+
+# Caché de Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+**/*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# Configuración de VS Code o PyCharm
+.vscode/
+.idea/
+.DS_Store  # Si usas Mac
+
+# Base de datos local
+db.sqlite3
+db.sqlite3-journal
+
+# Logs y archivos de despliegue
+*.log
+local_settings.py
+backend/ProyectoMain/logs/

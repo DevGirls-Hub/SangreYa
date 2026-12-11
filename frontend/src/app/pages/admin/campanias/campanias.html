@@ -1,0 +1,85 @@
+<div class="container">
+
+    <div class="panel">
+
+        <div class="header">
+
+            <h1>Gestión de Campañas</h1>
+
+            <button class="nueva-btn" (click)="crearCampania()">
+                + Nueva Campaña
+            </button>
+
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Ubicación</th>
+                    <th>Centro asociado</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Cupo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @for (campania of campanias(); track campania.id) {
+
+                <tr>
+
+                    <td>{{ campania.titulo }}</td>
+
+                    <td>{{ campania.ubicacion }}</td>
+
+                    <td>{{ campania.centro_salud_detalle?.nombre || 'Sin asociar' }}</td>
+
+                    <td>{{ campania.fecha_inicio | date:'dd/MM/yyyy' }}</td>
+
+                    <td>{{ campania.fecha_fin | date:'dd/MM/yyyy' }}</td>
+
+                    <td>{{ campania.total_inscriptos }} / {{ campania.cupo_maximo ?? 'Sin límite' }}</td>
+
+                    <td>{{ campania.estado_calculado }}</td>
+
+                    <td>
+                        <div class="acciones">
+                        <button class="editar-btn" (click)="editarCampania(campania.id)">
+                            Editar
+                        </button>
+
+                        <button class="inscripciones-btn" (click)="verInscripciones(campania.id)">
+                            Inscriptos
+                        </button>
+
+                        <button class="eliminar-btn" (click)="eliminarCampania(campania.id)">
+                            Eliminar
+                        </button>
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                } @empty {
+
+                <tr>
+                    <td colspan="8">
+                        No hay campañas registradas.
+                    </td>
+                </tr>
+
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
