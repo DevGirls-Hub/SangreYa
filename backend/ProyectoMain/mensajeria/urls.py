@@ -1,0 +1,87 @@
+from django.urls import path
+from .views import (ConversacionListCreateView, ConversacionDetailView, CrearRecordatorioView, DescargarAdjuntoView, EnvioMasivoView, HistorialEnviosMasivosView, MensajeListCreateView, FinalizarConversacionView, ReasignarConversacionView, SolicitarReaperturaView, ResolverReaperturaView, MarcarMensajesLeidosView, ResumenMensajeriaView, NotificacionListView, MarcarNotificacionLeidaView, MarcarNotificacionNoLeidaView, SubirAdjuntosView,)
+
+
+urlpatterns = [
+    path(
+        'conversaciones/',
+        ConversacionListCreateView.as_view(),
+        name='conversacion-list-create',
+    ),
+    path(
+        'conversaciones/<int:conversacion_id>/',
+        ConversacionDetailView.as_view(),
+        name='conversacion-detail',
+    ),
+    path(
+        'conversaciones/<int:conversacion_id>/mensajes/',
+        MensajeListCreateView.as_view(),
+        name='mensaje-list-create',
+    ),
+    path(
+        'conversaciones/<int:conversacion_id>/finalizar/',
+        FinalizarConversacionView.as_view(),
+        name='finalizar-conversacion',
+    ),
+    path(
+        'conversaciones/<int:conversacion_id>/solicitar-reapertura/',
+        SolicitarReaperturaView.as_view(),
+        name='solicitar-reapertura',
+    ),
+    path(
+        'conversaciones/<int:conversacion_id>/resolver-reapertura/',
+        ResolverReaperturaView.as_view(),
+        name='resolver-reapertura',
+    ),
+    path(
+        'conversaciones/<int:conversacion_id>/asignar/',
+        ReasignarConversacionView.as_view(),
+        name='reasignar-conversacion',
+    ),
+    path(
+        'conversaciones/<int:conversacion_id>/mensajes/leer/',
+        MarcarMensajesLeidosView.as_view(),
+        name='marcar-mensajes-leidos',
+    ),
+    path(
+        'resumen/',
+        ResumenMensajeriaView.as_view(),
+        name='resumen-mensajeria',
+    ),
+    path(
+        'notificaciones/',
+        NotificacionListView.as_view(),
+        name='notificaciones',
+    ),
+    path(
+        'notificaciones/<int:notificacion_id>/leer/',
+        MarcarNotificacionLeidaView.as_view(),
+        name='marcar-notificacion-leida',
+    ),
+    path(
+        'mensajes/<int:mensaje_id>/adjuntos/',
+        SubirAdjuntosView.as_view(),
+        name='subir-adjuntos',
+    ),
+    path(
+        'adjuntos/<int:adjunto_id>/descargar/',
+        DescargarAdjuntoView.as_view(),
+        name='descargar-adjunto',
+    ),
+    path(
+        'conversaciones/<int:conversacion_id>/recordatorios/',
+        CrearRecordatorioView.as_view(),
+        name='crear-recordatorio',
+    ),
+    path(
+        'envios-masivos/',
+        EnvioMasivoView.as_view(),
+        name='envio-masivo',
+    ),
+    path(
+        'envios-masivos/historial/',
+        HistorialEnviosMasivosView.as_view(),
+        name='historial-envios-masivos',
+    ),
+]
+

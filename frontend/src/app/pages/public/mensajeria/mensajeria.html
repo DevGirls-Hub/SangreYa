@@ -1,0 +1,113 @@
+<section class="mensajeria-page">
+
+    <header class="mensajeria-header">
+        <div>
+            <span class="eyebrow">Comunicación</span>
+            <h1>Mis mensajes</h1>
+            <p>Contactate con el equipo de SangreYa y consultá tus conversaciones.</p>
+        </div>
+
+        <button type="button" class="nueva-consulta-btn" (click)="nuevaConsulta()">
+            <span>＋</span> Nueva consulta
+        </button>
+    </header>
+
+    @if (cargando()) {
+    <div class="estado">
+        <p>Cargando tus conversaciones...</p>
+    </div>
+    } @else if (error()) {
+    <div class="estado estado--error">
+        <p>{{ error() }}</p>
+        <button type="button" (click)="cargarConversaciones()">
+            Reintentar
+        </button>
+    </div>
+    } @else {
+
+    <section class="conversaciones-section">
+
+        <div class="seccion-titulo">
+            <div>
+                <h2>Tus conversaciones</h2>
+                <p>
+                    {{ conversaciones().length }}
+                    {{ conversaciones().length === 1 ? 'conversación' : 'conversaciones' }}
+                </p>
+            </div>
+        </div>
+
+        <div class="conversaciones-lista">
+
+            @for (conversacion of conversaciones(); track conversacion.id) {
+
+            <article class="conversacion-card">
+
+                <div class="conversacion-icono">
+                    <span>✉</span>
+                </div>
+
+                <div class="conversacion-info">
+
+                    <div class="conversacion-top">
+                        <span class="categoria">
+                            {{ conversacion.categoria }}
+                        </span>
+
+                        <span class="estado-badge" [class.estado-badge--abierta]="conversacion.estado === 'Abierta'"
+                            [class.estado-badge--finalizada]="conversacion.estado === 'Finalizada'">
+                            {{ obtenerEstado(conversacion.estado) }}
+                        </span>
+
+                        @if (tieneMensajeNoLeido(conversacion)) {
+                        <span class="mensaje-no-leido">Nuevo mensaje</span>
+                        }
+                    </div>
+
+                    <h3>{{ conversacion.asunto }}</h3>
+
+                    <p class="ultimo-mensaje">
+                        @if (conversacion.ultimo_mensaje) {
+                        {{ conversacion.ultimo_mensaje.contenido }}
+                        } @else {
+                        Todavía no hay mensajes.
+                        }
+                    </p>
+
+                    <div class="conversacion-footer">
+                        <span>
+                            Actualizada:
+                            {{ conversacion.actualizada_en | date:'dd/MM/yyyy HH:mm' }}
+                        </span>
+
+                        <button type="button" class="ver-conversacion-btn" (click)="abrirConversacion(conversacion.id)">
+                            Ver conversación →
+                        </button>
+                    </div>
+
+                </div>
+
+            </article>
+
+            } @empty {
+
+            <div class="sin-conversaciones">
+                <div class="sin-conversaciones-icono">✉</div>
+                <h3>Todavía no tenés conversaciones</h3>
+                <p>
+                    Si necesitás comunicarte con el equipo de SangreYa,
+                    podés iniciar una consulta.
+                </p>
+                <button type="button" class="nueva-consulta-btn" (click)="nuevaConsulta()">
+                    Iniciar una consulta
+                </button>
+            </div>
+
+            }
+
+        </div>
+
+    </section>
+    }
+
+</section>
