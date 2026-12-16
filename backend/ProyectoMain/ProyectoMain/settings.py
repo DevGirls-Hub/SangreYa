@@ -35,10 +35,7 @@ DEBUG = os.getenv('DEBUG', 'False').strip().lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv(
-        'ALLOWED_HOSTS',
-        '127.0.0.1,localhost,irinap34.pythonanywhere.com'
-    ).split(',')
+    for host in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,irinap34.pythonanywhere.com').split(',')
     if host.strip()
 ]
 
@@ -46,6 +43,7 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
+    'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -53,7 +51,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
-    'django.contrib.admin',
     'usuarios',
     'corsheaders',
     'inscripciones',
@@ -76,8 +73,12 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    'http://localhost:4200',
-    'https://sangreya.netlify.app',
+    origin.strip()
+    for origin in os.getenv(
+        'CORS_ALLOWED_ORIGINS',
+        'http://localhost:4200,https://sangreya.netlify.app',
+    ).split(',')
+    if origin.strip()
 ]
 
 ROOT_URLCONF = 'ProyectoMain.urls'
@@ -105,15 +106,8 @@ WSGI_APPLICATION = 'ProyectoMain.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.getenv('DB_NAME'),
-        'USER': os.getenv('DB_USER'),
-        'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': os.getenv('DB_HOST'),
-        'PORT': os.getenv('DB_PORT', '3306'),
-        'OPTIONS': {
-            'charset': 'utf8mb4',
-        },
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -158,9 +152,9 @@ DATETIME_FORMAT = 'd/m/Y H:i'
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-
-# Almacenamiento privado de archivos de mensajería
 PRIVATE_MEDIA_ROOT = BASE_DIR / 'private_media'
+LOG_DIR = BASE_DIR / 'logs'
+os.makedirs(LOG_DIR, exist_ok=True)
 
 #esto le dice a django que use nuestro modelo de usuario y no el que trae por default
 AUTH_USER_MODEL = 'usuarios.Usuario'
