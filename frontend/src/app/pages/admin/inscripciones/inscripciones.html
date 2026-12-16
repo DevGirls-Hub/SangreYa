@@ -7,8 +7,11 @@
     </div>
   </header>
 
-  @if (error()) {
-    <p class="estado estado--error">{{ error() }}</p>
+  @if (errorCampanias()) {
+    <div class="estado estado--error" role="alert">
+      {{ errorCampanias() }}
+      <button type="button" (click)="cargarCampanias()">Reintentar campañas</button>
+    </div>
   }
 
   <div class="inscripciones-admin-layout">
@@ -39,7 +42,12 @@
     </section>
 
     <section class="inscriptos-panel">
-      @if (cargandoDetalle()) {
+      @if (errorDetalle()) {
+        <div class="estado estado--error" role="alert">
+          {{ errorDetalle() }}
+          <button type="button" (click)="reintentarDetalle()">Reintentar</button>
+        </div>
+      } @else if (cargandoDetalle()) {
         <p class="estado">Cargando personas inscriptas...</p>
       } @else if (seleccion(); as detalle) {
         <header class="detalle-header">

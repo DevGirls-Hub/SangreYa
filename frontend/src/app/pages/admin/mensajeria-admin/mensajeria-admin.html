@@ -20,20 +20,27 @@
 
         <div class="resumen-card">
             <span>Total de conversaciones</span>
-            <strong>{{ conversaciones.length }}</strong>
+            <strong>{{ cargando ? '…' : error ? '—' : conversaciones.length }}</strong>
         </div>
 
         <div class="resumen-card">
             <span>Mensajes sin leer</span>
-            <strong>{{ resumen?.mensajes_no_leidos ?? 0 }}</strong>
+            <strong>{{ cargandoResumen ? '…' : errorResumen ? '—' : resumen?.mensajes_no_leidos ?? 0 }}</strong>
         </div>
 
         <div class="resumen-card">
             <span>Conversaciones sin leer</span>
-            <strong>{{ resumen?.conversaciones_no_leidas ?? 0 }}</strong>
+            <strong>{{ cargandoResumen ? '…' : errorResumen ? '—' : resumen?.conversaciones_no_leidas ?? 0 }}</strong>
         </div>
 
     </div>
+
+    @if (errorResumen) {
+    <div class="estado-resumen error" role="alert">
+        {{ errorResumen }}
+        <button type="button" (click)="cargarDatos()">Reintentar</button>
+    </div>
+    }
 
     @if (mostrarFormularioMasivo) {
 
@@ -105,6 +112,13 @@
             @if (cargandoUsuarios) {
             <div class="estado-destinatarios">
                 Cargando usuarios...
+            </div>
+            }
+
+            @else if (errorUsuarios) {
+            <div class="estado-destinatarios error" role="alert">
+                {{ errorUsuarios }}
+                <button type="button" (click)="cargarUsuariosDisponibles()">Reintentar</button>
             </div>
             }
 
@@ -189,6 +203,13 @@
         @if (cargandoHistorial) {
         <div class="estado-historial">
             Cargando historial...
+        </div>
+        }
+
+        @else if (errorHistorial) {
+        <div class="estado-historial error" role="alert">
+            {{ errorHistorial }}
+            <button type="button" (click)="cargarHistorial()">Reintentar</button>
         </div>
         }
 
@@ -314,8 +335,9 @@
         }
 
         @else if (error) {
-        <div class="estado-mensajes error">
+        <div class="estado-mensajes error" role="alert">
             {{ error }}
+            <button type="button" (click)="cargarDatos()">Reintentar</button>
         </div>
         }
 

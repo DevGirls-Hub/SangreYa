@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -65,6 +65,7 @@ export class DetalleConversacionAdmin implements OnInit {
     private mensajeriaService: MensajeriaService,
     private campaniaService: CampaniaService,
     private usuarioService: UsuarioService,
+    private changeDetector: ChangeDetectorRef,
   ) { }
 
   ngOnInit(): void {
@@ -72,7 +73,7 @@ export class DetalleConversacionAdmin implements OnInit {
       this.route.snapshot.paramMap.get('id')
     );
 
-    if (!this.conversacionId) {
+    if (!Number.isSafeInteger(this.conversacionId) || this.conversacionId <= 0) {
       this.error = 'El identificador de la conversación no es válido.';
       this.cargando = false;
       return;
@@ -98,6 +99,7 @@ export class DetalleConversacionAdmin implements OnInit {
           console.error('Error al cargar conversación:', error);
           this.error = 'No se pudo cargar la conversación.';
           this.cargando = false;
+          this.changeDetector.markForCheck();
         }
       });
   }
@@ -117,11 +119,13 @@ export class DetalleConversacionAdmin implements OnInit {
             });
 
           this.cargando = false;
+          this.changeDetector.markForCheck();
         },
         error: (error) => {
           console.error('Error al cargar mensajes:', error);
           this.error = 'No se pudieron cargar los mensajes.';
           this.cargando = false;
+          this.changeDetector.markForCheck();
         }
       });
   }
@@ -223,6 +227,7 @@ export class DetalleConversacionAdmin implements OnInit {
           error: (error) => {
             console.error('Error al subir archivos:', error);
             this.enviando = false;
+            this.changeDetector.markForCheck();
 
             Swal.fire(
               'Mensaje enviado',
@@ -239,6 +244,7 @@ export class DetalleConversacionAdmin implements OnInit {
       error: (error) => {
         console.error('Error al enviar mensaje:', error);
         this.enviando = false;
+        this.changeDetector.markForCheck();
 
         Swal.fire(
           'Error',
@@ -254,6 +260,7 @@ export class DetalleConversacionAdmin implements OnInit {
     this.nuevoMensaje = '';
     this.archivosSeleccionados = [];
     this.enviando = false;
+    this.changeDetector.markForCheck();
     this.cargarConversacion();
   }
 
@@ -376,9 +383,11 @@ export class DetalleConversacionAdmin implements OnInit {
         this.campanias = respuesta.filter(
           campania => campania.estado !== 'Finalizada'
         );
+        this.changeDetector.markForCheck();
       },
       error: (error) => {
         console.error('Error al cargar campañas:', error);
+        this.changeDetector.markForCheck();
 
         Swal.fire(
           'Error',
@@ -458,6 +467,7 @@ export class DetalleConversacionAdmin implements OnInit {
         this.enviandoRecordatorio = false;
         this.mostrarFormularioRecordatorio = false;
         this.limpiarFormularioRecordatorio();
+        this.changeDetector.markForCheck();
 
         Swal.fire(
           'Recordatorio enviado',
@@ -470,6 +480,7 @@ export class DetalleConversacionAdmin implements OnInit {
       error: (error) => {
         console.error('Error al enviar recordatorio:', error);
         this.enviandoRecordatorio = false;
+        this.changeDetector.markForCheck();
 
         const mensajeError =
           error.error?.detail ||
@@ -491,10 +502,12 @@ export class DetalleConversacionAdmin implements OnInit {
         );
 
         this.cargandoAdministradores = false;
+        this.changeDetector.markForCheck();
       },
       error: (error) => {
         console.error('Error al cargar administradores:', error);
         this.cargandoAdministradores = false;
+        this.changeDetector.markForCheck();
 
         Swal.fire(
           'Error',
@@ -539,6 +552,7 @@ export class DetalleConversacionAdmin implements OnInit {
       }
 
       this.reasignando = true;
+      this.changeDetector.markForCheck();
 
       this.mensajeriaService.reasignarConversacion(
         this.conversacionId,
@@ -547,6 +561,7 @@ export class DetalleConversacionAdmin implements OnInit {
         next: () => {
           this.reasignando = false;
           this.nuevoResponsableId = null;
+          this.changeDetector.markForCheck();
 
           Swal.fire(
             'Conversación reasignada',
@@ -559,6 +574,7 @@ export class DetalleConversacionAdmin implements OnInit {
         error: (error) => {
           console.error('Error al reasignar:', error);
           this.reasignando = false;
+          this.changeDetector.markForCheck();
 
           Swal.fire(
             'Error',

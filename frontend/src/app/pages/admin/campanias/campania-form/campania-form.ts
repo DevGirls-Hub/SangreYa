@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import Swal from 'sweetalert2';
@@ -27,6 +27,9 @@ export class CampaniaForm implements OnInit {
   minFechaInicio = this.fechaMinima;
   centrosSalud: CentroSalud[] = [];
   errorCentros = '';
+  cargandoCentros = false;
+  cargandoDatos = false;
+  guardando = false;
   totalInscriptosActual = 0;
 
   mensajesError: any = {
@@ -57,6 +60,7 @@ export class CampaniaForm implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private campaniaService = inject(CampaniaService);
+  private changeDetector = inject(ChangeDetectorRef);
 
   constructor() {
     this.campaniaForm = this.fb.group({
@@ -87,11 +91,17 @@ export class CampaniaForm implements OnInit {
 
 
   ngOnInit(): void {
-    this.campaniaId = Number(this.route.snapshot.paramMap.get('id'));
-
-    if (this.campaniaId) {
+    const routeId = this.route.snapshot.paramMap.get('id');
+    if (routeId !== null) {
+      const campaniaId = Number(routeId);
       this.modoEdicion = true;
-      this.cargarDatosEdicion(this.campaniaId);
+      if (!Number.isSafeInteger(campaniaId) || campaniaId <= 0) {
+        this.errorCentros = 'El identificador de la campaña no es válido.';
+        return;
+      }
+
+      this.campaniaId = campaniaId;
+      this.cargarDatosEdicion(campaniaId);
     } else {
       this.cargarCentrosSalud();
       this.actualizarEstado();
@@ -99,18 +109,26 @@ export class CampaniaForm implements OnInit {
   }
 
   cargarCentrosSalud(): void {
+    this.cargandoCentros = true;
+    this.errorCentros = '';
     this.campaniaService.getCentrosSalud().subscribe({
       next: centros => {
         this.centrosSalud = centros;
+        this.cargandoCentros = false;
+        this.changeDetector.markForCheck();
       },
       error: () => {
         this.errorCentros = 'No se pudieron cargar los centros de salud.';
+        this.cargandoCentros = false;
+        this.changeDetector.markForCheck();
       }
     });
   }
 
 
   cargarDatosEdicion(id: number): void {
+    this.cargandoDatos = true;
+    this.errorCentros = '';
     forkJoin({
       centros: this.campaniaService.getCentrosSalud(),
       campania: this.campaniaService.getCampania(String(id))
@@ -133,9 +151,13 @@ export class CampaniaForm implements OnInit {
           cupo_maximo: data.cupo_maximo
         });
         this.actualizarEstado();
+        this.cargandoDatos = false;
+        this.changeDetector.markForCheck();
       },
       error: () => {
         this.errorCentros = 'No se pudieron recuperar los datos de la campaña.';
+        this.cargandoDatos = false;
+        this.changeDetector.markForCheck();
       }
     });
   }
@@ -234,6 +256,10 @@ export class CampaniaForm implements OnInit {
 
 
   onSubmit() {
+    if (this.guardando) {
+      return;
+    }
+
     this.campaniaForm.markAllAsTouched();
     if (this.campaniaForm.invalid) {
       return;
@@ -253,39 +279,54 @@ export class CampaniaForm implements OnInit {
       ...this.campaniaForm.value,
       estado_campania: this.estadoActual
     };
+    this.guardando = true;
 
     if (this.modoEdicion) {
-      this.campaniaService.editarCampania(this.campaniaId!, data).subscribe(() => {
-        Swal.fire({
-          title: 'Campaña actualizada',
-          text: 'La campaña ha sido actualizada correctamente',
-          icon: 'success',
-          confirmButtonColor: '#2bc055'
-        });
-        this.router.navigate(['/admin/campanias']);
-      }, () => {
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: 'No se pudo actualizar la campaña.'
-        });
+      this.campaniaService.editarCampania(this.campaniaId!, data).subscribe({
+        next: () => {
+          this.guardando = false;
+          this.changeDetector.markForCheck();
+          Swal.fire({
+            title: 'Campaña actualizada',
+            text: 'La campaña ha sido actualizada correctamente',
+            icon: 'success',
+            confirmButtonColor: '#2bc055'
+          });
+          this.router.navigate(['/admin/campanias']);
+        },
+        error: () => {
+          this.guardando = false;
+          this.changeDetector.markForCheck();
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'No se pudo actualizar la campaña.'
+          });
+        }
       });
 
     } else {
-      this.campaniaService.crearCampania(data).subscribe(() => {
-        Swal.fire({
-          title: 'Campaña creada',
-          text: 'La campaña ha sido creada correctamente',
-          icon: 'success',
-          confirmButtonColor: '#2bc055'
-        });
-        this.router.navigate(['/admin/campanias']);
-      }, () => {
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text: 'No se pudo crear la campaña.'
-        });
+      this.campaniaService.crearCampania(data).subscribe({
+        next: () => {
+          this.guardando = false;
+          this.changeDetector.markForCheck();
+          Swal.fire({
+            title: 'Campaña creada',
+            text: 'La campaña ha sido creada correctamente',
+            icon: 'success',
+            confirmButtonColor: '#2bc055'
+          });
+          this.router.navigate(['/admin/campanias']);
+        },
+        error: () => {
+          this.guardando = false;
+          this.changeDetector.markForCheck();
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'No se pudo crear la campaña.'
+          });
+        }
       });
     }
   }

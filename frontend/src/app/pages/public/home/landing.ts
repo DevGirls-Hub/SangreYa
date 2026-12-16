@@ -21,6 +21,12 @@ export class Landing implements OnInit {
   ) {}
   
   ngOnInit(): void {
+    this.cargarCampanias();
+  }
+
+  cargarCampanias(): void {
+    this.cargando.set(true);
+    this.error.set('');
     this.campaniaService.getCampanias().subscribe({
       next: (datos: Campania[]) => {
         this.campanias.set(datos.filter(

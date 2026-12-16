@@ -37,6 +37,11 @@
     box-shadow: 0 10px 20px rgba(192,57,43,0.18);
 }
 
+.brand-circle svg {
+    width: 24px;
+    height: 24px;
+}
+
 .brand-text h2 {
     margin: 0;
     font-size: 1.2rem;
@@ -261,7 +266,7 @@
         width: 100%;
         padding: 90px 20px 20px;
     }
-    
+}
 
 
 .notificaciones-admin {
@@ -368,4 +373,17 @@
     text-align: center;
 }
 
+.sin-notificaciones.error {
+    color: #a92735;
+}
+
+.sin-notificaciones.error button {
+    display: block;
+    margin: 10px auto 0;
+    padding: 6px 12px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: white;
+    color: inherit;
+    cursor: pointer;
 }

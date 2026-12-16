@@ -12,6 +12,15 @@
 
         </div>
 
+        @if (cargando()) {
+        <p class="estado" role="status">Cargando campañas...</p>
+        } @else if (error()) {
+        <div class="estado estado--error" role="alert">
+            {{ error() }}
+            <button type="button" (click)="cargarCampanias()">Reintentar</button>
+        </div>
+        } @else {
+        <div class="tabla-wrapper">
         <table>
 
             <thead>
@@ -79,6 +88,8 @@
             </tbody>
 
         </table>
+        </div>
+        }
 
     </div>
 

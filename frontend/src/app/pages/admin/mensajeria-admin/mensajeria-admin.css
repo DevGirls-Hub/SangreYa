@@ -184,6 +184,24 @@
     color: #b3261e;
 }
 
+.estado-mensajes button,
+.estado-historial button,
+.estado-destinatarios button {
+    margin-left: 10px;
+    padding: 8px 12px;
+    border: 1px solid currentColor;
+    border-radius: 7px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.estado-historial.error,
+.estado-destinatarios.error {
+    color: #b3261e;
+}
+
 @media (max-width: 768px) {
     .mensajeria-admin {
         padding: 18px;

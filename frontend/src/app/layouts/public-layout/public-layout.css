@@ -107,3 +107,18 @@
     color: #777;
     text-align: center;
 }
+
+.sin-notificaciones-public.error {
+    color: #a92735;
+}
+
+.sin-notificaciones-public.error button {
+    display: block;
+    margin: 10px auto 0;
+    padding: 6px 12px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: white;
+    color: inherit;
+    cursor: pointer;
+}

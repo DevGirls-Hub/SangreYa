@@ -77,7 +77,12 @@
                                 <span>{{ cantidadNoLeidas }} sin leer</span>
                             </div>
 
-                            @if (notificaciones.length === 0) {
+                            @if (errorNotificaciones) {
+                            <p class="sin-notificaciones-public error" role="alert">
+                                {{ errorNotificaciones }}
+                                <button type="button" (click)="cargarNotificaciones()">Reintentar</button>
+                            </p>
+                            } @else if (notificaciones.length === 0) {
                             <p class="sin-notificaciones-public">
                                 No tenés notificaciones.
                             </p>

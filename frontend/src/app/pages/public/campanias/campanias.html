@@ -29,7 +29,10 @@
 }
 
 @if (error()) {
-    <p class="campanias__error">{{ error() }}</p>
+    <div class="campanias__error" role="alert">
+        {{ error() }}
+        <button type="button" (click)="cargarCampanias()">Reintentar</button>
+    </div>
 }
 
 @if (!cargando() && !error()) {

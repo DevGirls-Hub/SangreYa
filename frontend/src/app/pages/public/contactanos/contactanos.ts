@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import Swal from 'sweetalert2';
 
@@ -19,7 +19,8 @@ export class Contactanos {
 
   constructor(
     private contactoService: ContactoService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private changeDetector: ChangeDetectorRef,
   ) {
     this.contactoForm = this.fb.group({
       nombre_completo: ['', [Validators.required, Validators.maxLength(100)]],
@@ -37,6 +38,7 @@ export class Contactanos {
     this.contactoService.crear(this.contactoForm.getRawValue()).subscribe({
       next: () => {
         this.enviando = false;
+        this.changeDetector.markForCheck();
         this.contactoForm.reset();
         Swal.fire({
           icon: 'success',
@@ -47,6 +49,7 @@ export class Contactanos {
       },
       error: () => {
         this.enviando = false;
+        this.changeDetector.markForCheck();
         Swal.fire({
           icon: 'error',
           title: 'No pudimos enviar el mensaje',

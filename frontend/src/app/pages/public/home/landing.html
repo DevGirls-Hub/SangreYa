@@ -65,6 +65,7 @@
 
 @if (error()) {
     <p class="mensaje-error">{{ error() }}</p>
+    <button type="button" class="btn-reintentar" (click)="cargarCampanias()">Reintentar</button>
 }
 
 @if (!cargando() && !error()) {
