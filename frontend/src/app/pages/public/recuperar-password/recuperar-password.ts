@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
@@ -28,6 +28,7 @@ export class RecuperarPassword {
     private fb: FormBuilder,
     private router: Router,
     private authService: AuthService,
+    private changeDetector: ChangeDetectorRef,
   ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -50,6 +51,7 @@ export class RecuperarPassword {
     this.authService.recuperarPassword(datosRecuperacion).subscribe({
       next: respuesta => {
         this.enviando = false;
+        this.changeDetector.markForCheck();
         Swal.fire({
           icon: 'success',
           title: 'Solicitud procesada',
@@ -65,6 +67,7 @@ export class RecuperarPassword {
           mensajes[0] ||
           'No se pudo procesar la solicitud. Revisá los datos.'
         );
+        this.changeDetector.markForCheck();
       }
     });
   }

@@ -13,6 +13,8 @@ import { Usuario } from '../../../models/usuario.model';
 export class Usuarios implements OnInit {
 
   usuarios = signal<Usuario[]>([]);
+  cargando = signal(true);
+  error = signal('');
   textoBusqueda = '';
   usuarioSeleccionado: Usuario | null = null;
   usuariosOriginales: Usuario[] = [];
@@ -28,12 +30,19 @@ export class Usuarios implements OnInit {
   }
 
   cargarUsuarios(): void {
+    this.cargando.set(true);
+    this.error.set('');
     this.usuarioService.getUsuarios().subscribe({
       next: (data) => {
         this.usuarios.set(data);
         this.usuariosOriginales = [...data];
+        this.cargando.set(false);
       },
-      error: (err) => console.error('ERROR:', err)
+      error: (err) => {
+        console.error('Error al cargar usuarios:', err);
+        this.error.set('No se pudieron cargar los usuarios.');
+        this.cargando.set(false);
+      }
     });
   }
 

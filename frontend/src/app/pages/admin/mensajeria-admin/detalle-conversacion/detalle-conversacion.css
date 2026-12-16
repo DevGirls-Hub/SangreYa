@@ -338,6 +338,18 @@
     color: #b3261e;
 }
 
+.btn-reintentar {
+    margin-top: 12px;
+    padding: 9px 14px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 .sin-mensajes {
     padding: 40px 10px;
     text-align: center;
@@ -377,6 +389,7 @@
     .btn-enviar {
         width: 100%;
     }
+}
 
 
     .recordatorio-toolbar {
@@ -522,4 +535,3 @@
         opacity: .5;
         cursor: not-allowed;
     }
-}

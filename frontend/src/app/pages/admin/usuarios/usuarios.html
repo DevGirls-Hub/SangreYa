@@ -20,12 +20,12 @@
   <div class="barra-superior">
 
 
-    <div class="buscador">
+      <div class="buscador">
 
       <input type="text" placeholder="Buscar usuario por nombre, email, DNI..." [(ngModel)]="textoBusqueda"
         (input)="filtrarUsuarios()" />
 
-      <button>
+      <button type="button" aria-label="Buscar usuarios" (click)="filtrarUsuarios()">
         🔍
       </button>
 
@@ -36,6 +36,16 @@
   </div>
 
 
+  @if (cargando()) {
+  <p class="estado" role="status">Cargando usuarios...</p>
+  } @else if (error()) {
+  <div class="estado estado--error" role="alert">
+    {{ error() }}
+    <button type="button" (click)="cargarUsuarios()">Reintentar</button>
+  </div>
+  } @else if (usuarios().length === 0 && usuariosOriginales.length === 0) {
+  <p class="estado">No hay usuarios registrados.</p>
+  } @else {
   <div class="tabla-header">
 
     <span>Perfil</span>
@@ -90,6 +100,9 @@
       <button class="btn-eliminar" (click)="abrirModal(usuario, 'eliminar')">Eliminar</button>
     </div>
   </div>
+  } @empty {
+  <p class="estado">No se encontraron usuarios para esa búsqueda.</p>
+  }
   }
 
   @if (mostrarModal) {

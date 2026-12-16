@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
@@ -28,6 +28,7 @@ export class Registro {
     private fb: FormBuilder,
     private router: Router,
     private authService: AuthService,
+    private changeDetector: ChangeDetectorRef,
   ) {
     this.registroForm = this.fb.group({
       username: ['', [Validators.required, Validators.minLength(3)]],
@@ -63,6 +64,7 @@ export class Registro {
     this.authService.registrar(datosRegistro).subscribe({
       next: () => {
         this.cargando = false;
+        this.changeDetector.markForCheck();
         Swal.fire({
           icon: 'success',
           title: 'Usuario registrado',
@@ -74,7 +76,10 @@ export class Registro {
       },
       error: (err) => {
         this.cargando = false;
-        this.error = 'Error al registrar. Verificá los datos.';
+        this.error = err.status === 0
+          ? 'No se pudo conectar con el servicio. Intentá nuevamente más tarde.'
+          : 'Error al registrar. Verificá los datos.';
+        this.changeDetector.markForCheck();
       }
     });
   }

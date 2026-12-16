@@ -5,7 +5,10 @@
 }
 
 @if (error()) {
-    <div class="estado-error">{{ error() }}</div>
+    <div class="estado-error" role="alert">
+        {{ error() }}
+        <button type="button" class="btn-reintentar" (click)="cargarCampania()">Reintentar</button>
+    </div>
 }
 
 @if (!cargando() && !error() && campania(); as campania) {

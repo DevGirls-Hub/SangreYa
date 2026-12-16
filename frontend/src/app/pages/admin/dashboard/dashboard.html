@@ -36,9 +36,9 @@
         </article>
 
         <article class="kpi-card highlight">
-            <span class="kpi-label">Objetivo mensual</span>
-            <h2 class="porcentaje">85%</h2>
-            <p>Muy buen rendimiento</p>
+            <span class="kpi-label">Donantes este mes</span>
+            <h2>{{ dashboard.meses[dashboard.meses.length - 1]?.donantes ?? 0 }}</h2>
+            <p>Donantes registrados en el mes</p>
         </article>
 
     </section>
@@ -344,6 +344,11 @@
 
 }
 
+} @else if (error()) {
+<div class="dashboard-loading error" role="alert">
+    {{ error() }}
+    <button type="button" (click)="recargarDashboard()">Reintentar</button>
+</div>
 } @else {
 <div class="dashboard-loading">Cargando información del dashboard...</div>
 }

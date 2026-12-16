@@ -23,6 +23,12 @@ export class Campanias implements OnInit {
   constructor(private campaniaService: CampaniaService) { }
 
   ngOnInit(): void {
+    this.cargarCampanias();
+  }
+
+  cargarCampanias(): void {
+    this.cargando.set(true);
+    this.error.set('');
     this.campaniaService.getCampanias().subscribe({
       next: (datos: Campania[]) => {
         this.campanias.set(datos);

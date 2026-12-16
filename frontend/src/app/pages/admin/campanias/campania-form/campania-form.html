@@ -5,6 +5,18 @@
                 {{ modoEdicion ? 'Editar Campaña' : 'Nueva Campaña' }}
             </h1>
 
+            @if (cargandoDatos) {
+            <p class="estado" role="status">Cargando datos de la campaña...</p>
+            } @else if (modoEdicion && errorCentros) {
+            <div class="error" role="alert">
+                {{ errorCentros }}
+                @if (campaniaId) {
+                <button type="button" class="retry-btn" (click)="cargarDatosEdicion(campaniaId)">Reintentar</button>
+                } @else {
+                <button type="button" class="retry-btn" (click)="cancelar()">Volver a campañas</button>
+                }
+            </div>
+            } @else {
             <form [formGroup]="campaniaForm" (ngSubmit)="onSubmit()">
                 <div class="input-group">
                     <label>Título</label>
@@ -29,7 +41,7 @@
 
                 <div class="input-group">
                     <label>Centro de salud asociado</label>
-                    <select formControlName="centro_salud">
+                    <select formControlName="centro_salud" [disabled]="cargandoCentros || centrosSalud.length === 0">
                         <option [ngValue]="null" disabled>Seleccioná un centro</option>
                         @for (centro of centrosSalud; track centro.id) {
                         <option [ngValue]="centro.id">
@@ -37,10 +49,19 @@
                         </option>
                         }
                     </select>
+                    @if (cargandoCentros) {
+                    <small role="status">Cargando centros de salud...</small>
+                    } @else if (centrosSalud.length === 0 && !errorCentros) {
+                    <small role="status">No hay centros de salud disponibles.</small>
+                    }
                     @if (obtenerError('centro_salud')) {
                     <p class="error">{{ obtenerError('centro_salud') }}</p>}
                     @if (errorCentros) {
-                    <p class="error">{{ errorCentros }}</p>}
+                    <p class="error" role="alert">
+                        {{ errorCentros }}
+                        <button type="button" class="retry-btn" (click)="cargarCentrosSalud()">Reintentar</button>
+                    </p>
+                    }
                 </div>
 
                 <div class="input-group">
@@ -79,11 +100,12 @@
                      <button type="button" class="cancel-btn" (click)="cancelar()">
                          Cancelar
                      </button>
-                     <button type="submit" class="submit-btn">
-                         {{ modoEdicion ? 'Actualizar' : 'Crear' }}
+                     <button type="submit" class="submit-btn" [disabled]="guardando || cargandoCentros || centrosSalud.length === 0">
+                         {{ guardando ? 'Guardando...' : modoEdicion ? 'Actualizar' : 'Crear' }}
                      </button>
                  </div>
             </form>
+            }
         </div>
     </div>
 </div>

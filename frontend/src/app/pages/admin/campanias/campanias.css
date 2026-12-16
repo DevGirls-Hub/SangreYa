@@ -147,6 +147,11 @@ appearance: none;
     margin-bottom: 24px;
 }
 
+.tabla-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -165,7 +170,29 @@ appearance: none;
 
 table {
     width: 100%;
+    min-width: 980px;
     border-collapse: collapse;
+}
+
+.estado {
+    padding: 18px;
+    color: #555;
+}
+
+.estado--error {
+    color: #a92735;
+}
+
+.estado button,
+.retry-btn {
+    margin-left: 12px;
+    padding: 8px 12px;
+    border: 1px solid currentColor;
+    border-radius: 7px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 }
 
 th {
@@ -231,4 +258,19 @@ td {
 .inscripciones-btn {
     background: #e4f5e9;
     color: #27633a;
+}
+
+@media (max-width: 700px) {
+    .panel {
+        padding: 18px;
+    }
+
+    .header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .nueva-btn {
+        width: 100%;
+    }
 }

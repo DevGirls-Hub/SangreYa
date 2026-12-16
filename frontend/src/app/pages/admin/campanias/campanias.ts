@@ -17,7 +17,8 @@ export class AdminCampanias implements OnInit {
 
   campanias = signal<Campania[]>([]);
 
-  error = '';
+  cargando = signal(true);
+  error = signal('');
 
   constructor(
   private campaniaService: CampaniaService,
@@ -29,14 +30,18 @@ export class AdminCampanias implements OnInit {
   }
 
   cargarCampanias() {
+    this.cargando.set(true);
+    this.error.set('');
     this.campaniaService.getCampanias().subscribe({
 
       next: (data) => {
         this.campanias.set(data);
+        this.cargando.set(false);
       },
 
       error: () => {
-        this.error = 'No se pudieron cargar las campañas';
+        this.error.set('No se pudieron cargar las campañas.');
+        this.cargando.set(false);
       }
 
     });
