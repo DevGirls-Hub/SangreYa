@@ -35,7 +35,10 @@ DEBUG = os.getenv('DEBUG', 'False').strip().lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    for host in os.getenv(
+        'ALLOWED_HOSTS',
+        '127.0.0.1,localhost,irinap34.pythonanywhere.com'
+    ).split(',')
     if host.strip()
 ]
 
@@ -50,6 +53,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
+    'django.contrib.admin',
     'usuarios',
     'corsheaders',
     'inscripciones',
@@ -57,6 +61,7 @@ INSTALLED_APPS = [
     'dashboard',
     'centros_salud',
     'contactos',
+    'mensajeria',
 ]
 
 MIDDLEWARE = [
@@ -100,8 +105,15 @@ WSGI_APPLICATION = 'ProyectoMain.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': os.getenv('DB_NAME'),
+        'USER': os.getenv('DB_USER'),
+        'PASSWORD': os.getenv('DB_PASSWORD'),
+        'HOST': os.getenv('DB_HOST'),
+        'PORT': os.getenv('DB_PORT', '3306'),
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+        },
     }
 }
 
@@ -146,6 +158,9 @@ DATETIME_FORMAT = 'd/m/Y H:i'
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Almacenamiento privado de archivos de mensajería
+PRIVATE_MEDIA_ROOT = BASE_DIR / 'private_media'
 
 #esto le dice a django que use nuestro modelo de usuario y no el que trae por default
 AUTH_USER_MODEL = 'usuarios.Usuario'

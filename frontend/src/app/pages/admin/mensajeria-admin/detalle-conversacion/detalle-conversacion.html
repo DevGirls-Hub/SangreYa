@@ -1,0 +1,309 @@
+<div class="detalle-mensajeria">
+
+    <div class="encabezado">
+        <button class="btn-volver" (click)="volver()">
+            ← Volver a conversaciones
+        </button>
+
+        @if (conversacion) {
+        <div class="encabezado-acciones">
+            <span class="estado" [class.abierta]="conversacion.estado === 'Abierta'"
+                [class.finalizada]="conversacion.estado === 'Finalizada'">
+                {{ conversacion.estado }}
+            </span>
+
+            @if (conversacion.estado === 'Abierta') {
+            <button class="btn-finalizar" (click)="finalizarConversacion()">
+                Finalizar conversación
+            </button>
+            }
+        </div>
+        }
+    </div>
+
+    @if (cargando) {
+    <div class="estado-pagina">Cargando conversación...</div>
+    }
+
+    @else if (error) {
+    <div class="estado-pagina error">{{ error }}</div>
+    }
+
+    @else if (conversacion) {
+
+    <section class="datos-conversacion">
+
+        <div>
+            <h1>{{ conversacion.asunto }}</h1>
+            <p class="categoria">{{ conversacion.categoria }}</p>
+        </div>
+
+        <div class="datos-usuario">
+            <span>Donante</span>
+            <strong>{{ conversacion.usuario_nombre }}</strong>
+        </div>
+
+        <div class="datos-usuario responsable-admin">
+            <span>Responsable actual</span>
+
+            <strong>
+                {{ conversacion.responsable_admin_nombre || 'Sin asignar' }}
+            </strong>
+
+            <select [(ngModel)]="nuevoResponsableId" [disabled]="cargandoAdministradores || reasignando">
+                <option [ngValue]="null">Seleccionar administrador</option>
+
+                @for (admin of administradores; track admin.id) {
+                <option [ngValue]="admin.id">
+                    {{ admin.nombre }} {{ admin.apellido }}
+                </option>
+                }
+            </select>
+
+            <button type="button" class="btn-reasignar" (click)="reasignarConversacion()"
+                [disabled]="!nuevoResponsableId || reasignando || cargandoAdministradores">
+                {{ reasignando ? 'Reasignando...' : 'Reasignar' }}
+            </button>
+        </div>
+
+        <div class="datos-usuario">
+            <span>Creada</span>
+            <strong>{{ conversacion.creada_en | date:'dd/MM/yyyy HH:mm' }}</strong>
+        </div>
+
+    </section>
+
+    @if (conversacion.solicitud_reapertura) {
+    <section class="solicitud-reapertura">
+        <div>
+            <strong>Solicitud de reapertura pendiente</strong>
+            <p>El donante solicitó volver a abrir esta conversación.</p>
+        </div>
+
+        <div class="acciones-reapertura">
+            <button class="btn-aprobar" (click)="resolverReapertura(true)">
+                Aprobar
+            </button>
+
+            <button class="btn-rechazar" (click)="resolverReapertura(false)">
+                Rechazar
+            </button>
+        </div>
+    </section>
+    }
+
+    <section class="chat-panel">
+
+        <div class="chat-header">
+            <h2>Mensajes</h2>
+            <span>{{ mensajes.length }} mensajes</span>
+        </div>
+
+
+        @if (conversacion.estado === 'Abierta') {
+        <div class="recordatorio-toolbar">
+            <button type="button" class="btn-recordatorio" (click)="abrirFormularioRecordatorio()">
+                + Enviar recordatorio
+            </button>
+        </div>
+        }
+
+        @if (mostrarFormularioRecordatorio) {
+        <section class="formulario-recordatorio">
+
+            <div class="formulario-recordatorio-header">
+                <div>
+                    <h3>Nuevo recordatorio</h3>
+                    <p>El mensaje se enviará directamente al donante.</p>
+                </div>
+
+                <button type="button" class="btn-cerrar-formulario" (click)="cancelarRecordatorio()">
+                    ×
+                </button>
+            </div>
+
+            <label for="tipoRecordatorio">Tipo de recordatorio</label>
+
+            <select id="tipoRecordatorio" [(ngModel)]="tipoRecordatorio">
+                <option value="Campaña">Campaña</option>
+                <option value="Turno">Turno y coordinación</option>
+            </select>
+
+            @if (tipoRecordatorio === 'Campaña') {
+
+            <label for="campaniaRecordatorio">Seleccionar campaña</label>
+
+            <select id="campaniaRecordatorio" [(ngModel)]="recordatorioCampania">
+                <option [ngValue]="null">Seleccioná una campaña</option>
+
+                @for (campania of campanias; track campania.id) {
+                <option [ngValue]="campania.id">
+                    {{ campania.titulo }}
+                </option>
+                }
+            </select>
+
+            }
+
+            @if (tipoRecordatorio === 'Turno') {
+
+            <label for="fechaRecordatorio">Fecha y hora</label>
+
+            <input id="fechaRecordatorio" type="datetime-local" [(ngModel)]="recordatorioFecha">
+
+            <label for="ubicacionRecordatorio">Ubicación</label>
+
+            <input id="ubicacionRecordatorio" type="text" [(ngModel)]="recordatorioUbicacion"
+                placeholder="Ej.: Centro de salud..." maxlength="150">
+
+            }
+
+            <label for="contenidoRecordatorio">Mensaje para el donante</label>
+
+            <textarea id="contenidoRecordatorio" [(ngModel)]="recordatorioContenido" rows="3"
+                placeholder="Escribí el mensaje que recibirá el donante..."></textarea>
+
+            <label for="detallesRecordatorio">Detalles adicionales</label>
+
+            <textarea id="detallesRecordatorio" [(ngModel)]="recordatorioDetalles" rows="2"
+                placeholder="Información adicional (opcional)..."></textarea>
+
+            <div class="acciones-formulario-recordatorio">
+
+                <button type="button" class="btn-cancelar-recordatorio" (click)="cancelarRecordatorio()"
+                    [disabled]="enviandoRecordatorio">
+                    Cancelar
+                </button>
+
+                <button type="button" class="btn-enviar-recordatorio" (click)="enviarRecordatorio()"
+                    [disabled]="enviandoRecordatorio">
+                    {{ enviandoRecordatorio ? 'Enviando...' : 'Enviar recordatorio' }}
+                </button>
+
+            </div>
+
+        </section>
+        }
+
+
+
+        <div class="mensajes-lista">
+
+            @if (mensajes.length === 0) {
+            <div class="sin-mensajes">
+                Todavía no hay mensajes en esta conversación.
+            </div>
+            }
+
+            @for (mensaje of mensajes; track mensaje.id) {
+
+            <article class="mensaje" [class.mensaje-admin]="mensaje.es_mio" [class.mensaje-donante]="!mensaje.es_mio">
+
+                <div class="mensaje-cabecera">
+                    <strong>
+                        {{ mensaje.es_mio ? 'Vos (Administrador)' : mensaje.remitente_nombre }}
+                    </strong>
+
+                    <span>
+                        {{ mensaje.fecha_envio | date:'dd/MM/yyyy HH:mm' }}
+                    </span>
+                </div>
+
+                @if (mensaje.contenido) {
+                <p class="mensaje-contenido">{{ mensaje.contenido }}</p>
+                }
+
+                @if (mensaje.recordatorio) {
+                <div class="recordatorio">
+                    <strong>Recordatorio: {{ mensaje.recordatorio.tipo }}</strong>
+
+                    @if (mensaje.recordatorio.campania_titulo) {
+                    <p>Campaña: {{ mensaje.recordatorio.campania_titulo }}</p>
+                    }
+
+                    @if (mensaje.recordatorio.fecha_hora) {
+                    <p>
+                        Fecha:
+                        {{ mensaje.recordatorio.fecha_hora | date:'dd/MM/yyyy HH:mm' }}
+                    </p>
+                    }
+
+                    @if (mensaje.recordatorio.ubicacion) {
+                    <p>Ubicación: {{ mensaje.recordatorio.ubicacion }}</p>
+                    }
+
+                    @if (mensaje.recordatorio.detalles) {
+                    <p>{{ mensaje.recordatorio.detalles }}</p>
+                    }
+                </div>
+                }
+
+                @if (mensaje.adjuntos.length > 0) {
+                <div class="adjuntos">
+                    @for (adjunto of mensaje.adjuntos; track adjunto.id) {
+                    <button class="adjunto" (click)="descargarAdjunto(adjunto.id, adjunto.nombre_original)">
+                        <span>📎 {{ adjunto.nombre_original }}</span>
+                        <span>Descargar</span>
+                    </button>
+                    }
+                </div>
+                }
+
+            </article>
+
+            }
+
+        </div>
+
+        @if (conversacion.estado === 'Abierta') {
+
+        <div class="respuesta-panel">
+
+            <label for="mensaje">Escribir respuesta</label>
+
+            <textarea id="mensaje" [(ngModel)]="nuevoMensaje" placeholder="Escribí tu respuesta al donante..." rows="4"
+                [disabled]="enviando"></textarea>
+
+            <div class="archivos-seleccionados">
+                @for (archivo of archivosSeleccionados; track $index) {
+                <div class="archivo-seleccionado">
+                    <span>{{ archivo.name }}</span>
+                    <button type="button" (click)="quitarArchivo($index)" [disabled]="enviando">
+                        Quitar
+                    </button>
+                </div>
+                }
+            </div>
+
+            <div class="respuesta-acciones">
+
+                <label class="btn-adjuntar">
+                    Adjuntar archivos
+                    <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                        (change)="seleccionarArchivos($event)" [disabled]="enviando">
+                </label>
+
+                <button class="btn-enviar" (click)="enviarMensaje()"
+                    [disabled]="enviando || !nuevoMensaje.trim()"
+                >{{ enviando ? 'Enviando...' : 'Enviar mensaje' }}</button>
+
+            </div>
+
+            <small>Podés adjuntar hasta 3 archivos por mensaje.</small>
+
+        </div>
+
+        } @else {
+        <div class="conversacion-cerrada">
+            Esta conversación está finalizada.
+            @if (!conversacion.solicitud_reapertura) {
+            <p>El donante puede solicitar su reapertura.</p>
+            }
+        </div>
+        }
+
+    </section>
+
+    }
+
+</div>

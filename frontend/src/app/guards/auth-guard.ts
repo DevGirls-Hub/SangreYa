@@ -20,3 +20,24 @@ export const authGuard: CanActivateFn = () => {
   return true;
 
 };
+
+
+
+export const usuarioGuard: CanActivateFn = () => {
+
+    const authService = inject(AuthService);
+    const router = inject(Router);
+
+    const token = authService.getToken();
+    const rol = localStorage.getItem('rol');
+
+    if (!token) {
+        return router.createUrlTree(['/login']);
+    }
+
+    if (rol !== 'Usuario Estandar') {
+        return router.createUrlTree(['/']);
+    }
+
+    return true;
+};
