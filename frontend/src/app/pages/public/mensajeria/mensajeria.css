@@ -1,0 +1,287 @@
+.mensajeria-page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 52px 32px 72px;
+    color: var(--text);
+}
+
+.mensajeria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.mensajeria-header h1 {
+    margin: 8px 0;
+    font-size: 2.35rem;
+}
+
+.mensajeria-header p {
+    margin: 0;
+    color: var(--text-mid);
+}
+
+.nueva-consulta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--red);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.nueva-consulta-btn:hover {
+    background: var(--red-dark);
+    transform: translateY(-1px);
+}
+
+.nueva-consulta-btn span {
+    font-size: 1.2rem;
+}
+
+.conversaciones-section {
+    margin-bottom: 38px;
+}
+
+.seccion-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 16px;
+}
+
+.seccion-titulo h2 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+}
+
+.seccion-titulo p {
+    margin: 0;
+    color: var(--text-mid);
+    font-size: .85rem;
+}
+
+.conversaciones-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.conversacion-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.conversacion-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+}
+
+.conversacion-icono,
+.sin-conversaciones-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--red-light);
+    color: var(--red);
+    font-size: 1.35rem;
+}
+
+.conversacion-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.conversacion-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.categoria {
+    color: var(--text-light);
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.estado-badge {
+    padding: 5px 10px;
+    border-radius: 99px;
+    font-size: .72rem;
+    font-weight: 800;
+}
+
+.estado-badge--abierta {
+    background: #e4f5e9;
+    color: #27633a;
+}
+
+.estado-badge--finalizada {
+    background: #eeeeee;
+    color: #666666;
+}
+
+.conversacion-info h3 {
+    margin: 12px 0 7px;
+    font-size: 1.08rem;
+}
+
+.ultimo-mensaje {
+    margin: 0;
+    color: var(--text-mid);
+    font-size: .88rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversacion-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: .78rem;
+}
+
+.ver-conversacion-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--red);
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ver-conversacion-btn:hover {
+    color: var(--red-dark);
+    text-decoration: underline;
+}
+
+.estado {
+    padding: 40px;
+    color: var(--text-mid);
+    text-align: center;
+}
+
+.estado--error {
+    color: var(--red);
+    background: white;
+    border-radius: 16px;
+}
+
+.estado--error button {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--red);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sin-conversaciones {
+    padding: 55px 24px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.sin-conversaciones-icono {
+    margin: 0 auto 18px;
+}
+
+.sin-conversaciones h3 {
+    margin: 0 0 9px;
+}
+
+.sin-conversaciones p {
+    max-width: 430px;
+    margin: 0 auto 22px;
+    color: var(--text-mid);
+    font-size: .9rem;
+}
+
+@media (max-width: 800px) {
+    .mensajeria-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 560px) {
+    .mensajeria-page {
+        padding: 36px 18px 56px;
+    }
+
+    .mensajeria-header h1 {
+        font-size: 2rem;
+    }
+
+    .nueva-consulta-btn {
+        width: 100%;
+    }
+
+    .conversacion-card {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .conversacion-icono {
+        width: 40px;
+        height: 40px;
+    }
+
+    .conversacion-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .conversacion-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mensaje-no-leido {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background-color: #fce8e8;
+        color: #a92735;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+}

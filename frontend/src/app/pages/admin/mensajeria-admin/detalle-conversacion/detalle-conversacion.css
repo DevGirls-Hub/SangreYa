@@ -1,0 +1,525 @@
+.detalle-mensajeria {
+    padding: 30px;
+    color: var(--text, #292929);
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.btn-volver {
+    border: none;
+    background: transparent;
+    color: var(--red, #a92735);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+.encabezado-acciones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.estado {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.estado.abierta {
+    color: #287a3d;
+    background: #e8f5eb;
+}
+
+.estado.finalizada {
+    color: #666;
+    background: #eee;
+}
+
+.btn-finalizar,
+.btn-rechazar {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: white;
+    background: var(--red, #a92735);
+    cursor: pointer;
+}
+
+.datos-conversacion {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+    background: white;
+    border: 1px solid var(--border, #eee);
+    border-radius: 12px;
+}
+
+.datos-conversacion h1 {
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.categoria {
+    margin: 0;
+    color: var(--text-mid, #777);
+    font-size: 14px;
+}
+
+.datos-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+}
+
+.datos-usuario span {
+    color: var(--text-mid, #777);
+}
+
+.datos-usuario strong {
+    overflow-wrap: anywhere;
+}
+
+.solicitud-reapertura {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid #e8d6a5;
+    border-radius: 10px;
+    background: #fffaf0;
+}
+
+.solicitud-reapertura p {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+.acciones-reapertura {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-aprobar {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: white;
+    background: #287a3d;
+    cursor: pointer;
+}
+
+.chat-panel {
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border, #eee);
+    border-radius: 12px;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border, #eee);
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.chat-header span {
+    color: var(--text-mid, #777);
+    font-size: 13px;
+}
+
+.mensajes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    min-height: 250px;
+    max-height: 600px;
+    overflow-y: auto;
+    background: #fafafa;
+}
+
+.mensaje {
+    max-width: 78%;
+    padding: 15px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.mensaje-admin {
+    align-self: flex-end;
+    background: #f9e9eb;
+    border: 1px solid #f0d5d9;
+}
+
+.mensaje-donante {
+    align-self: flex-start;
+    background: white;
+    border: 1px solid var(--border, #eee);
+}
+
+.mensaje-cabecera {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.mensaje-cabecera span {
+    color: var(--text-mid, #777);
+}
+
+.mensaje-contenido {
+    margin: 12px 0 0;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.recordatorio {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff8e8;
+    font-size: 13px;
+}
+
+.recordatorio p {
+    margin: 7px 0 0;
+}
+
+.adjuntos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.adjunto {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 11px;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 7px;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.adjunto span:last-child {
+    color: var(--red, #a92735);
+    font-weight: 600;
+}
+
+.respuesta-panel {
+    padding: 22px;
+    border-top: 1px solid var(--border, #eee);
+}
+
+.respuesta-panel label:first-child {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.respuesta-panel textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    resize: vertical;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.respuesta-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn-adjuntar {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 1px solid var(--border, #ddd);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-adjuntar input {
+    display: none;
+}
+
+.btn-enviar {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: var(--red, #a92735);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-enviar:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.respuesta-panel small {
+    display: block;
+    margin-top: 10px;
+    color: var(--text-mid, #777);
+}
+
+.archivos-seleccionados {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.archivo-seleccionado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.archivo-seleccionado button {
+    border: none;
+    background: transparent;
+    color: var(--red, #a92735);
+    cursor: pointer;
+}
+
+.conversacion-cerrada {
+    padding: 25px;
+    text-align: center;
+    background: #f5f5f5;
+    color: var(--text-mid, #777);
+}
+
+.conversacion-cerrada p {
+    margin-bottom: 0;
+}
+
+.estado-pagina {
+    padding: 40px;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+}
+
+.estado-pagina.error {
+    color: #b3261e;
+}
+
+.sin-mensajes {
+    padding: 40px 10px;
+    text-align: center;
+    color: var(--text-mid, #777);
+}
+
+@media (max-width: 900px) {
+    .datos-conversacion {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .detalle-mensajeria {
+        padding: 16px;
+    }
+
+    .encabezado,
+    .solicitud-reapertura {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .datos-conversacion {
+        grid-template-columns: 1fr;
+    }
+
+    .mensaje {
+        max-width: 95%;
+    }
+
+    .respuesta-acciones {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .btn-enviar {
+        width: 100%;
+    }
+
+
+    .recordatorio-toolbar {
+        display: flex;
+        justify-content: flex-end;
+        padding: 14px 22px;
+        border-bottom: 1px solid var(--border, #eee);
+    }
+
+    .btn-recordatorio {
+        border: 1px solid var(--red, #a92735);
+        border-radius: 8px;
+        padding: 10px 15px;
+        background: white;
+        color: var(--red, #a92735);
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-recordatorio:hover {
+        background: #fff5f6;
+    }
+
+    .formulario-recordatorio {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        padding: 22px;
+        background: #fffafa;
+        border-bottom: 1px solid var(--border, #eee);
+    }
+
+    .formulario-recordatorio-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 8px;
+    }
+
+    .formulario-recordatorio-header h3 {
+        margin: 0 0 5px;
+        font-size: 18px;
+    }
+
+    .formulario-recordatorio-header p {
+        margin: 0;
+        color: var(--text-mid, #777);
+        font-size: 13px;
+    }
+
+    .btn-cerrar-formulario {
+        border: none;
+        background: transparent;
+        font-size: 25px;
+        cursor: pointer;
+        color: var(--text-mid, #777);
+    }
+
+    .formulario-recordatorio label {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .formulario-recordatorio input,
+    .formulario-recordatorio select,
+    .formulario-recordatorio textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px 12px;
+        border: 1px solid var(--border, #ddd);
+        border-radius: 8px;
+        background: white;
+        font: inherit;
+    }
+
+    .formulario-recordatorio textarea {
+        resize: vertical;
+    }
+
+    .acciones-formulario-recordatorio {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .btn-cancelar-recordatorio,
+    .btn-enviar-recordatorio {
+        border: none;
+        border-radius: 8px;
+        padding: 11px 16px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .btn-cancelar-recordatorio {
+        background: #eee;
+        color: #555;
+    }
+
+    .btn-enviar-recordatorio {
+        background: var(--red, #a92735);
+        color: white;
+    }
+
+    .btn-cancelar-recordatorio:disabled,
+    .btn-enviar-recordatorio:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+
+    @media (max-width: 600px) {
+        .acciones-formulario-recordatorio {
+            flex-direction: column;
+        }
+
+        .acciones-formulario-recordatorio button {
+            width: 100%;
+        }
+    }
+
+
+    .responsable-admin select {
+        width: 100%;
+        padding: 9px;
+        border: 1px solid var(--border, #ddd);
+        border-radius: 7px;
+        background: white;
+        font: inherit;
+    }
+
+    .btn-reasignar {
+        padding: 9px 12px;
+        border: none;
+        border-radius: 7px;
+        background: var(--red, #a92735);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-reasignar:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+}
