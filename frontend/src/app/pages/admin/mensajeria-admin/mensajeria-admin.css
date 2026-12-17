@@ -22,15 +22,6 @@
     color: var(--text-mid, #777);
 }
 
-.btn-actualizar {
-    border: none;
-    border-radius: 8px;
-    padding: 11px 20px;
-    background: var(--red, #a92735);
-    color: white;
-    cursor: pointer;
-}
-
 .resumen-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -229,19 +220,10 @@
     .conversacion-meta {
         align-items: flex-start;
     }
+}
 
 
 
-
-    .btn-envio-masivo {
-        border: none;
-        border-radius: 8px;
-        padding: 11px 18px;
-        background: var(--red, #a92735);
-        color: white;
-        font-weight: 600;
-        cursor: pointer;
-    }
 
     .envio-masivo-panel {
         padding: 24px;
@@ -596,5 +578,3 @@
             align-items: flex-start;
         }
     }
-
-}

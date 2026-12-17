@@ -101,3 +101,76 @@ body {
   background-color: var(--white) !important;
 }
 }
+
+.admin-layout .pagina-header {
+  flex-wrap: wrap;
+}
+
+.admin-layout .pagina-header > div:first-child {
+  flex: 1;
+  min-width: 220px;
+}
+
+.admin-layout .pagina-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-layout .pagina-header-actions button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  white-space: normal;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-layout .btn-actualizar {
+  border: 1px solid rgba(192, 57, 43, 0.35);
+  background: white;
+  color: var(--red, #a92735);
+}
+
+.admin-layout .btn-actualizar:hover {
+  border-color: var(--red, #a92735);
+  background: #fff5f5;
+}
+
+.admin-layout .btn-envio-masivo {
+  border: 1px solid var(--red, #a92735);
+  background: var(--red, #a92735);
+  color: white;
+}
+
+.admin-layout .btn-envio-masivo:hover {
+  border-color: var(--red-dark, #922b21);
+  background: var(--red-dark, #922b21);
+}
+
+@media (max-width: 768px) {
+  .admin-layout .pagina-header-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-layout .pagina-header-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-layout .pagina-header-actions button {
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}

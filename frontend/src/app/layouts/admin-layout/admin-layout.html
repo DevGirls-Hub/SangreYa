@@ -34,56 +34,59 @@
         </div>
 
 
-        <div class="notificaciones-admin">
-
-            <button type="button" class="btn-notificaciones" (click)="alternarNotificaciones()">
-                <span class="campanita">🔔</span>
-                <span>Notificaciones</span>
-
-                @if (cantidadNoLeidas > 0) {
-                <span class="contador-notificaciones">
-                    {{ cantidadNoLeidas }}
-                </span>
-                }
-            </button>
-
-            @if (mostrarNotificaciones) {
-            <div class="panel-notificaciones">
-
-                <div class="notificaciones-titulo">
-                    <strong>Notificaciones</strong>
-                    <span>{{ cantidadNoLeidas }} sin leer</span>
-                </div>
-
-                @if (errorNotificaciones) {
-                <p class="sin-notificaciones error" role="alert">
-                    {{ errorNotificaciones }}
-                    <button type="button" (click)="cargarNotificaciones()">Reintentar</button>
-                </p>
-                } @else if (notificaciones.length === 0) {
-                <p class="sin-notificaciones">
-                    No tenés notificaciones.
-                </p>
-                }
-
-                @for (notificacion of notificaciones; track notificacion.id) {
-                <button type="button" class="notificacion-item" [class.no-leida]="!notificacion.leida"
-                    (click)="abrirNotificacion(notificacion)">
-                    <strong>{{ notificacion.titulo }}</strong>
-                    <span>{{ notificacion.descripcion }}</span>
-                    <small>
-                        {{ notificacion.creada_en | date:'dd/MM/yyyy HH:mm' }}
-                    </small>
-                </button>
-                }
-
-            </div>
-            }
-
-        </div>
-
-
         <nav class="sidebar-nav">
+
+            <div class="notificaciones-admin">
+                <button
+                    type="button"
+                    class="btn-notificaciones"
+                    [attr.aria-expanded]="mostrarNotificaciones"
+                    aria-controls="admin-notifications-panel"
+                    (click)="alternarNotificaciones()"
+                >
+                    <svg class="icon-notificaciones" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                        <path d="M10 21h4" />
+                    </svg>
+                    <span>Notificaciones</span>
+                    @if (cantidadNoLeidas > 0) {
+                    <span class="contador-notificaciones">{{ cantidadNoLeidas }}</span>
+                    }
+                </button>
+
+                @if (mostrarNotificaciones) {
+                <div class="panel-notificaciones" id="admin-notifications-panel">
+                    <div class="notificaciones-titulo">
+                        <strong>Notificaciones</strong>
+                        <span>{{ cantidadNoLeidas }} sin leer</span>
+                    </div>
+
+                    @if (errorNotificaciones) {
+                    <p class="sin-notificaciones error" role="alert">
+                        {{ errorNotificaciones }}
+                        <button type="button" (click)="cargarNotificaciones()">Reintentar</button>
+                    </p>
+                    } @else if (notificaciones.length === 0) {
+                    <p class="sin-notificaciones">No tenés notificaciones.</p>
+                    }
+
+                    @for (notificacion of notificaciones; track notificacion.id) {
+                    <button
+                        type="button"
+                        class="notificacion-item"
+                        [class.no-leida]="!notificacion.leida"
+                        (click)="abrirNotificacion(notificacion)"
+                    >
+                        <strong>{{ notificacion.titulo }}</strong>
+                        <span>{{ notificacion.descripcion }}</span>
+                        <small>{{ notificacion.creada_en | date:'dd/MM/yyyy HH:mm' }}</small>
+                    </button>
+                    }
+                </div>
+                }
+            </div>
 
             <a routerLink="/admin/dashboard" routerLinkActive="active-link" (click)="cerrarSidebar()">
 

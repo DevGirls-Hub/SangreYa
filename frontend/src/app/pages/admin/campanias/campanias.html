@@ -42,21 +42,21 @@
 
                 <tr>
 
-                    <td>{{ campania.titulo }}</td>
+                    <td data-label="Título">{{ campania.titulo }}</td>
 
-                    <td>{{ campania.ubicacion }}</td>
+                    <td data-label="Ubicación">{{ campania.ubicacion }}</td>
 
-                    <td>{{ campania.centro_salud_detalle?.nombre || 'Sin asociar' }}</td>
+                    <td data-label="Centro asociado">{{ campania.centro_salud_detalle?.nombre || 'Sin asociar' }}</td>
 
-                    <td>{{ campania.fecha_inicio | date:'dd/MM/yyyy' }}</td>
+                    <td data-label="Inicio">{{ campania.fecha_inicio | date:'dd/MM/yyyy' }}</td>
 
-                    <td>{{ campania.fecha_fin | date:'dd/MM/yyyy' }}</td>
+                    <td data-label="Fin">{{ campania.fecha_fin | date:'dd/MM/yyyy' }}</td>
 
-                    <td>{{ campania.total_inscriptos }} / {{ campania.cupo_maximo ?? 'Sin límite' }}</td>
+                    <td data-label="Cupo">{{ campania.total_inscriptos }} / {{ campania.cupo_maximo ?? 'Sin límite' }}</td>
 
-                    <td>{{ campania.estado_calculado }}</td>
+                    <td data-label="Estado">{{ campania.estado_calculado }}</td>
 
-                    <td>
+                    <td data-label="Acciones">
                         <div class="acciones">
                         <button class="editar-btn" (click)="editarCampania(campania.id)">
                             Editar
@@ -77,8 +77,8 @@
 
                 } @empty {
 
-                <tr>
-                    <td colspan="8">
+                <tr class="sin-campanias-row">
+                    <td class="sin-campanias" colspan="8">
                         No hay campañas registradas.
                     </td>
                 </tr>
