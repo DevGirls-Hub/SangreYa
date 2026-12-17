@@ -14,6 +14,8 @@ class CentroSalud(models.Model):
     class Meta:
         db_table = 'centros_salud'
         ordering = ['localidad', 'nombre']
+        verbose_name = 'Centro de salud'
+        verbose_name_plural = 'Centros de salud'
 
     def __str__(self):
         return self.nombre
