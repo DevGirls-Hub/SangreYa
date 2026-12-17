@@ -84,8 +84,9 @@ CORS_ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 # Keep local Angular development available when deployment sets its own origins.
-if 'http://localhost:4200' not in CORS_ALLOWED_ORIGINS:
-    CORS_ALLOWED_ORIGINS.append('http://localhost:4200')
+for local_origin in ('http://localhost:4200', 'http://127.0.0.1:4300'):
+    if local_origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(local_origin)
 
 ROOT_URLCONF = 'ProyectoMain.urls'
 
