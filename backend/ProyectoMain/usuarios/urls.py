@@ -3,6 +3,7 @@ from django.urls import path
 from .views import (
     RecuperarPasswordView,
     RegistroView,
+    RestablecerPasswordView,
     UsuarioDetailView,
     UsuarioListView,
 )
@@ -14,6 +15,11 @@ urlpatterns = [
         'recuperar-password/',
         RecuperarPasswordView.as_view(),
         name='usuario-recuperar-password',
+    ),
+    path(
+        'restablecer-password/',
+        RestablecerPasswordView.as_view(),
+        name='usuario-restablecer-password',
     ),
     path('', UsuarioListView.as_view(), name='usuario-list'),
     path('<int:usuario_id>/', UsuarioDetailView.as_view(), name='usuario-detail'),

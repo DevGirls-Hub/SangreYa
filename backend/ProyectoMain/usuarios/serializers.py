@@ -108,8 +108,13 @@ class UsuarioSerializer(serializers.ModelSerializer):
         return user
 
 
-class RecuperarPasswordSerializer(serializers.Serializer):
+class SolicitarRecuperacionSerializer(serializers.Serializer):
     email = serializers.EmailField()
+
+
+class RestablecerPasswordSerializer(serializers.Serializer):
+    uid = serializers.CharField()
+    token = serializers.CharField()
     password = campo_password()
     password_confirmation = serializers.CharField(write_only=True, trim_whitespace=False)
 

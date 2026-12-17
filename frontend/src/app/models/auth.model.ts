@@ -25,5 +25,11 @@ export interface RegistroPayload {
 
 export interface RecuperarPasswordPayload {
   email: string;
+}
+
+export interface RestablecerPasswordPayload {
+  uid: string;
+  token: string;
   password: string;
+  password_confirmation: string;
 }
