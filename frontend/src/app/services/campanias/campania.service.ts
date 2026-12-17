@@ -2,11 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import {
-  Campania,
-  CampaniaPayload,
-  CentroSalud,
-} from '../../models/campania.model';
+import { Campania, CampaniaPayload, CentroSalud,} from '../../models/campania.model';
+import { environment } from '../../../environments/environment';
+
 
 export const CENTRO_SALUD_MAX_LENGTH = {
   nombre: 100,
@@ -22,7 +20,7 @@ export const CENTRO_SALUD_MAX_LENGTH = {
 })
 export class CampaniaService {
 
-  private apiUrl = 'https://irinap34.pythonanywhere.com/campanias/';
+  private apiUrl = `${environment.apiUrl}/campanias/`;
 
   constructor(private http: HttpClient) { }
 
@@ -48,7 +46,7 @@ export class CampaniaService {
 
   getCentrosSalud(): Observable<CentroSalud[]> {
     return this.http.get<CentroSalud[]>(
-      'https://irinap34.pythonanywhere.com/centros-salud/'
+      `${environment.apiUrl}/centros-salud/`
     );
   }
 
