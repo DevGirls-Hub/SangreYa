@@ -2,8 +2,9 @@ import { HttpBackend, HttpClient, HttpErrorResponse, HttpHandlerFn, HttpIntercep
 import { inject } from '@angular/core';
 import { catchError, finalize, Observable, shareReplay, switchMap, tap, throwError } from 'rxjs';
 import { AuthService } from '../services/auth/auth';
+import { environment } from '../../environments/environment';
 
-const API_BASE_URL = 'https://irinap34.pythonanywhere.com';
+const API_BASE_URL = environment.apiUrl;
 
 interface TokenRefreshResponse {
     access: string;

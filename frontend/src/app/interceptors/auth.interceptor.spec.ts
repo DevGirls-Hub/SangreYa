@@ -4,8 +4,9 @@ import { TestBed } from '@angular/core/testing';
 import { lastValueFrom } from 'rxjs';
 import { authInterceptor } from './auth.interceptor';
 import { AuthService } from '../services/auth/auth';
+import { environment } from '../../environments/environment';
 
-const API_BASE_URL = 'https://irinap34.pythonanywhere.com';
+const API_BASE_URL = environment.apiUrl;
 
 describe('authInterceptor', () => {
   let http: HttpClient;
