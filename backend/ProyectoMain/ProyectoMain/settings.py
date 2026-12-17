@@ -35,7 +35,10 @@ DEBUG = os.getenv('DEBUG', 'False').strip().lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    for host in os.getenv(
+        'ALLOWED_HOSTS',
+        '127.0.0.1,localhost,irinap34.pythonanywhere.com'
+    ).split(',')
     if host.strip()
 ]
 
@@ -76,10 +79,14 @@ CORS_ALLOWED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         'CORS_ALLOWED_ORIGINS',
-        'http://localhost:4200',
+        '',
     ).split(',')
     if origin.strip()
 ]
+# Keep local Angular development available when deployment sets its own origins.
+for local_origin in ('http://localhost:4200', 'http://127.0.0.1:4300'):
+    if local_origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(local_origin)
 
 ROOT_URLCONF = 'ProyectoMain.urls'
 

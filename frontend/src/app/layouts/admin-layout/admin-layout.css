@@ -225,6 +225,7 @@
     }
 }
 
+
 @media (max-width: 980px) {
 
     .menu-toggle {
@@ -258,7 +259,9 @@
         left: 0;
     }
 
-    .brand-text, .sidebar-nav a, .logout-btn {
+    .brand-text,
+    .sidebar-nav a,
+    .logout-btn {
         font-size: initial;
     }
 
@@ -268,6 +271,7 @@
     }
 }
 
+/* NOTIFICACIONES */
 
 .notificaciones-admin {
     position: relative;
@@ -342,12 +346,14 @@
     border: 1px solid #eee;
     border-radius: 10px;
     box-shadow: 0 8px 25px #0002;
-    z-index: 21;
+    z-index: 2000;
 }
 
 .notificaciones-titulo {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 10px;
     padding: 15px;
     border-bottom: 1px solid #eee;
 }
