@@ -17,10 +17,9 @@
         />
     </div>
     <select class="campanias__select" aria-label="Filtrar campañas por estado" [(ngModel)]="filtroEstado" (change)="filtrar()">
-            <option value="">Filtrar campañas</option>
+            <option value="" selected disabled hidden>Filtrar campañas</option>
             <option value="Proximamente">Próximas</option>
             <option value="Activa">Activas</option>
-            <option value="Finalizada">Finalizadas</option>
     </select>
     </div>
 </div>

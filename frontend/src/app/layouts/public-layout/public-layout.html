@@ -37,7 +37,7 @@
                     <a class="nav-link" routerLink="/campanias" fragment="campanas">
                         Campañas
                     </a>
-
+                    @if (!isLoggedIn()) {
                     <a class="nav-link" routerLink="/quienes-somos">
                         Quiénes somos
                     </a>
@@ -45,6 +45,7 @@
                     <a class="nav-link" routerLink="/contactanos">
                         Contactanos
                     </a>
+                    }
 
                     @if (isStandardUser()) {
                     <a class="nav-link" routerLink="/mis-inscripciones">
@@ -59,7 +60,6 @@
                     <div class="notificaciones-public">
 
                         <button type="button" class="btn-notificaciones-public" (click)="alternarNotificaciones()">
-                            🔔
                             <span>Notificaciones</span>
 
                             @if (cantidadNoLeidas > 0) {
