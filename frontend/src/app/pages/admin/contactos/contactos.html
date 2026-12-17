@@ -29,7 +29,7 @@
 
   <div class="contactos-panel">
     @if (cargando()) {
-    <p class="estado">Cargando mensajes...</p>
+    <p class="estado" role="status" aria-live="polite">Cargando mensajes...</p>
     } @else if (error()) {
     <div class="estado estado--error" role="alert">
       {{ error() }}

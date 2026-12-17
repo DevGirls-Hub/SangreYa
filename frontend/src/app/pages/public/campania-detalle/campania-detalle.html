@@ -1,7 +1,7 @@
 <div class="detalle-wrapper">
 
 @if (cargando()) {
-    <div class="estado-mensaje">Cargando campaña...</div>
+    <div class="estado-mensaje" role="status" aria-live="polite">Cargando campaña...</div>
 }
 
 @if (error()) {

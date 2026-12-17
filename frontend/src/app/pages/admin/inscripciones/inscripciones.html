@@ -18,7 +18,7 @@
     <section class="campanias-panel">
       <h2>Campañas</h2>
       @if (cargandoCampanias()) {
-        <p class="estado">Cargando campañas...</p>
+        <p class="estado" role="status" aria-live="polite">Cargando campañas...</p>
       } @else {
         <div class="campanias-lista">
           @for (campania of campanias(); track campania.id) {
@@ -48,7 +48,7 @@
           <button type="button" (click)="reintentarDetalle()">Reintentar</button>
         </div>
       } @else if (cargandoDetalle()) {
-        <p class="estado">Cargando personas inscriptas...</p>
+        <p class="estado" role="status" aria-live="polite">Cargando personas inscriptas...</p>
       } @else if (seleccion(); as detalle) {
         <header class="detalle-header">
           <div>

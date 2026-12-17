@@ -1,7 +1,7 @@
 <section class="campanias">
 
 <div class="campanias__header">
-    <h2 class="campanias__titulo">Todas las Campañas de Donación (Córdoba)</h2>
+    <h1 class="campanias__titulo">Todas las Campañas de Donación (Córdoba)</h1>
     <div class="campanias__filtros">
     <div class="campanias__buscador">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -11,11 +11,12 @@
         <input
         type="text"
         placeholder="Buscar"
+        aria-label="Buscar campañas"
         [(ngModel)]="busqueda"
         (input)="filtrar()"
         />
     </div>
-    <select class="campanias__select" [(ngModel)]="filtroEstado" (change)="filtrar()">
+    <select class="campanias__select" aria-label="Filtrar campañas por estado" [(ngModel)]="filtroEstado" (change)="filtrar()">
             <option value="">Filtrar campañas</option>
             <option value="Proximamente">Próximas</option>
             <option value="Activa">Activas</option>
@@ -25,7 +26,7 @@
 </div>
 
 @if (cargando()) {
-    <p class="campanias__mensaje">Cargando campañas...</p>
+    <p class="campanias__mensaje" role="status" aria-live="polite">Cargando campañas...</p>
 }
 
 @if (error()) {
@@ -74,7 +75,8 @@
                 <rect x="2" y="3" width="12" height="11" rx="2" stroke="#888" stroke-width="1.5" fill="none"/>
                 <path d="M5 1V4M11 1V4M2 7H14" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
-                {{ campania.fecha_inicio }} — {{ campania.fecha_fin }}
+                {{ campania.fecha_inicio | date:'dd/MM/yyyy':'UTC' }} —
+                {{ campania.fecha_fin | date:'dd/MM/yyyy':'UTC' }}
             </span>
             <span class="card__meta-item">
                 Cupo: {{ campania.total_inscriptos }} / {{ campania.cupo_maximo ?? 'Sin límite' }}

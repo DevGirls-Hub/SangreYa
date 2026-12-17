@@ -166,6 +166,17 @@
         display: none;
     }
 }
+
+@media (max-width: 480px) {
+    .left {
+        padding: 32px 20px;
+    }
+
+    .left h1 {
+        font-size: 24px;
+        margin-bottom: 24px;
+    }
+}
 .input-group select {
 appearance: none;
 -webkit-appearance: none;

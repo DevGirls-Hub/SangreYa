@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Campania } from '../../../models/campania.model';
@@ -7,7 +8,7 @@ import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-campanias',
-  imports: [FormsModule, RouterModule],
+  imports: [DatePipe, FormsModule, RouterModule],
   templateUrl: './campanias.html',
   styleUrl: './campanias.css'
 })

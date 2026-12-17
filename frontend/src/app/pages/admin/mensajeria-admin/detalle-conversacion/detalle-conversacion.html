@@ -22,7 +22,7 @@
     </div>
 
     @if (cargando) {
-    <div class="estado-pagina">Cargando conversación...</div>
+    <div class="estado-pagina" role="status" aria-live="polite">Cargando conversación...</div>
     }
 
     @else if (error) {

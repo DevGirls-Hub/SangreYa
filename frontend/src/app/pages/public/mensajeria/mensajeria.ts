@@ -69,9 +69,11 @@ export class Mensajeria implements OnInit {
       title: 'Nueva consulta',
       html: `
         <input id="asunto" class="swal2-input"
-          placeholder="Asunto de la consulta" maxlength="120">
+          placeholder="Asunto de la consulta" aria-label="Asunto de la consulta"
+          maxlength="120" required>
 
-        <select id="categoria" class="swal2-select">
+        <select id="categoria" class="swal2-select"
+          aria-label="Categoría de la consulta" required>
           <option value="">Seleccioná una categoría</option>
           <option value="Consultas generales">Consultas generales</option>
           <option value="Donación de sangre">Donación de sangre</option>
@@ -83,12 +85,13 @@ export class Mensajeria implements OnInit {
         </select>
 
         <textarea id="mensaje" class="swal2-textarea"
-          placeholder="Escribí tu consulta"></textarea>
+          placeholder="Escribí tu consulta" aria-label="Mensaje de la consulta"
+          required></textarea>
       `,
       showCancelButton: true,
       confirmButtonText: 'Enviar consulta',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: '#6C3483',
+      confirmButtonColor: '#C0392B',
       focusConfirm: false,
 
       preConfirm: () => {

@@ -110,7 +110,7 @@
             </button>
 
             @if (cargandoUsuarios) {
-            <div class="estado-destinatarios">
+            <div class="estado-destinatarios" role="status" aria-live="polite">
                 Cargando usuarios...
             </div>
             }
@@ -201,7 +201,7 @@
         @if (mostrarHistorial) {
 
         @if (cargandoHistorial) {
-        <div class="estado-historial">
+        <div class="estado-historial" role="status" aria-live="polite">
             Cargando historial...
         </div>
         }
@@ -329,7 +329,7 @@
         </div>
 
         @if (cargando) {
-        <div class="estado-mensajes">
+        <div class="estado-mensajes" role="status" aria-live="polite">
             Cargando conversaciones...
         </div>
         }

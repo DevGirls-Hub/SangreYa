@@ -43,7 +43,7 @@ export class Landing implements OnInit {
   }
   formatearFecha(fecha: string): string {
       return new Date(fecha).toLocaleDateString('es-AR', {
-        day: 'numeric', month: 'long'
+        day: 'numeric', month: 'long', timeZone: 'UTC'
       });
     }
 }

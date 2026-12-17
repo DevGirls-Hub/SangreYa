@@ -60,7 +60,7 @@
     <h2>Campañas de donación destacadas</h2>
 
 @if (cargando()) {
-    <p class="mensaje_cargando">Cargando campañas...</p>
+    <p class="mensaje_cargando" role="status" aria-live="polite">Cargando campañas...</p>
 }
 
 @if (error()) {
