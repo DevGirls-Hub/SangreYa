@@ -43,6 +43,7 @@ export class MisInscripciones implements OnInit {
 
   cargar(): void {
     this.cargando.set(true);
+    this.error.set('');
     this.inscripcionService.obtenerMias().subscribe({
       next: respuesta => {
         this.inscripciones.set(respuesta);

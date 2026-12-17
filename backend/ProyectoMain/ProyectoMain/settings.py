@@ -35,7 +35,10 @@ DEBUG = os.getenv('DEBUG', 'False').strip().lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    for host in os.getenv(
+        'ALLOWED_HOSTS',
+        '127.0.0.1,localhost,irinap34.pythonanywhere.com'
+    ).split(',')
     if host.strip()
 ]
 
@@ -50,6 +53,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
+    'django.contrib.admin',
     'usuarios',
     'corsheaders',
     'inscripciones',
@@ -57,6 +61,7 @@ INSTALLED_APPS = [
     'dashboard',
     'centros_salud',
     'contactos',
+    'mensajeria',
 ]
 
 MIDDLEWARE = [
@@ -74,10 +79,38 @@ CORS_ALLOWED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
         'CORS_ALLOWED_ORIGINS',
-        'http://localhost:4200',
+        '',
     ).split(',')
     if origin.strip()
 ]
+# Keep local Angular development available when deployment sets its own origins.
+for local_origin in ('http://localhost:4200', 'http://127.0.0.1:4300'):
+    if local_origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(local_origin)
+
+EMAIL_BACKEND = os.getenv(
+    'EMAIL_BACKEND',
+    'django.core.mail.backends.console.EmailBackend'
+    if DEBUG else 'django.core.mail.backends.smtp.EmailBackend',
+)
+EMAIL_HOST = os.getenv('EMAIL_HOST', '')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'True').strip().lower() in (
+    'true', '1', 'yes',
+)
+EMAIL_USE_SSL = os.getenv('EMAIL_USE_SSL', 'False').strip().lower() in (
+    'true', '1', 'yes',
+)
+DEFAULT_FROM_EMAIL = os.getenv(
+    'DEFAULT_FROM_EMAIL',
+    'webmaster@localhost' if DEBUG else '',
+).strip()
+PASSWORD_RESET_FRONTEND_URL = os.getenv(
+    'PASSWORD_RESET_FRONTEND_URL',
+    'http://localhost:4200' if DEBUG else '',
+).strip().rstrip('/')
 
 ROOT_URLCONF = 'ProyectoMain.urls'
 
@@ -104,8 +137,8 @@ WSGI_APPLICATION = 'ProyectoMain.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': os.getenv('DB_ENGINE'),
+        'NAME': BASE_DIR / os.getenv('DB_NAME'),
     }
 }
 
@@ -148,8 +181,11 @@ DATETIME_FORMAT = 'd/m/Y H:i'
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Almacenamiento privado de archivos de mensajería
+PRIVATE_MEDIA_ROOT = BASE_DIR / 'private_media'
 
 #esto le dice a django que use nuestro modelo de usuario y no el que trae por default
 AUTH_USER_MODEL = 'usuarios.Usuario'

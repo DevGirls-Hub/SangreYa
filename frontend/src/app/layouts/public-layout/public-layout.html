@@ -8,41 +8,25 @@
             <button class="btn-regresar" (click)="goBack()">
                 ← Regresar
             </button>
-        }
+            }
 
-            <a
-                class="navbar__brand navbar-brand"
-                routerLink="/">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        width="28"
-                        height="28"
-                        fill="#e74c3c">
+            <a class="navbar__brand navbar-brand" routerLink="/">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="#e74c3c">
 
-    <path d="M12 2C12 2 6 10 6 14a6 6 0 0 0 12 0c0-4-6-12-6-12z"/>
+                    <path d="M12 2C12 2 6 10 6 14a6 6 0 0 0 12 0c0-4-6-12-6-12z" />
 
-</svg>
+                </svg>
 
-            
+
                 <span>SangreYa</span>
             </a>
 
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar"
-                aria-controls="mainNavbar"
-                aria-expanded="false"
-                aria-label="Toggle navigation"
-            >
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div
-                class="collapse navbar-collapse"
-                id="mainNavbar"
-            >
+            <div class="collapse navbar-collapse" id="mainNavbar">
 
                 <nav class="navbar-nav ms-auto navbar__nav">
 
@@ -63,25 +47,80 @@
                     </a>
 
                     @if (isStandardUser()) {
-                        <a class="nav-link" routerLink="/mis-inscripciones">
-                            Mis inscripciones
-                        </a>
+                    <a class="nav-link" routerLink="/mis-inscripciones">
+                        Mis inscripciones
+                    </a>
+
+                    <a class="nav-link" routerLink="/mensajeria">
+                        Mensajes
+                    </a>
+
+
+                    <div class="notificaciones-public">
+
+                        <button type="button" class="btn-notificaciones-public" (click)="alternarNotificaciones()">
+                            🔔
+                            <span>Notificaciones</span>
+
+                            @if (cantidadNoLeidas > 0) {
+                            <span class="contador-notificaciones-public">
+                                {{ cantidadNoLeidas }}
+                            </span>
+                            }
+                        </button>
+
+                        @if (mostrarNotificaciones) {
+                        <div class="panel-notificaciones-public">
+
+                            <div class="notificaciones-public-titulo">
+                                <strong>Notificaciones</strong>
+                                <span>{{ cantidadNoLeidas }} sin leer</span>
+                            </div>
+
+                            @if (errorNotificaciones) {
+                            <p class="sin-notificaciones-public error" role="alert">
+                                {{ errorNotificaciones }}
+                                <button type="button" (click)="cargarNotificaciones()">Reintentar</button>
+                            </p>
+                            } @else if (notificaciones.length === 0) {
+                            <p class="sin-notificaciones-public">
+                                No tenés notificaciones.
+                            </p>
+                            }
+
+                            @for (notificacion of notificaciones; track notificacion.id) {
+                            <button type="button" class="notificacion-public-item"
+                                [class.no-leida]="!notificacion.leida" (click)="abrirNotificacion(notificacion)">
+                                <strong>{{ notificacion.titulo }}</strong>
+                                <span>{{ notificacion.descripcion }}</span>
+                                <small>
+                                    {{ notificacion.creada_en | date:'dd/MM/yyyy HH:mm' }}
+                                </small>
+                            </button>
+                            }
+
+                        </div>
+                        }
+
+                    </div>
+
+
                     }
 
                     @if (!isLoggedIn()) {
-                        <a class="nav-link nav-cta" routerLink="/registro">
+                    <a class="nav-link nav-cta" routerLink="/registro">
                         Unite
                     </a>
 
-                        <a class="nav-link nav-cta" routerLink="/login">
-                            Accedé
-                        </a>
+                    <a class="nav-link nav-cta" routerLink="/login">
+                        Accedé
+                    </a>
                     }
 
                     @if (isLoggedIn()) {
-                        <a class="nav-link nav-cta logout-link" (click)="logout()">
-                            Salir
-                        </a>
+                    <a class="nav-link nav-cta logout-link" (click)="logout()">
+                        Salir
+                    </a>
                     }
 
                 </nav>

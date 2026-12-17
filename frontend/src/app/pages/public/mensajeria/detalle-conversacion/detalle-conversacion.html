@@ -1,0 +1,167 @@
+<section class="chat-page">
+
+    @if (cargando()) {
+    <div class="chat-estado" role="status" aria-live="polite">
+        <div class="spinner-border" aria-hidden="true"></div>
+        <p>Cargando conversación...</p>
+    </div>
+    } @else if (error()) {
+    <div class="chat-error">
+        <p>{{ error() }}</p>
+        <button type="button" (click)="cargarConversacion()">
+            Reintentar
+        </button>
+        <button type="button" (click)="volver()">
+            Volver a mis conversaciones
+        </button>
+    </div>
+    } @else if (conversacion(); as chat) {
+
+    <header class="chat-header">
+
+        <button type="button" class="volver-btn" (click)="volver()">
+            ← Volver
+        </button>
+
+        <div class="chat-titulo">
+            <div class="chat-icono">✉</div>
+
+            <div>
+                <span class="chat-categoria">
+                    {{ chat.categoria }}
+                </span>
+                <h1>{{ chat.asunto }}</h1>
+                <span class="chat-fecha">
+                    Creada el {{ chat.creada_en | date:'dd/MM/yyyy' }}
+                </span>
+            </div>
+        </div>
+
+        <span class="chat-estado-badge" [class.abierta]="chat.estado === 'Abierta'"
+            [class.finalizada]="chat.estado === 'Finalizada'">
+            {{ chat.estado }}
+        </span>
+
+    </header>
+
+    <main class="chat-contenedor">
+
+        <div class="chat-mensajes">
+
+            <div class="chat-bienvenida">
+                <p>
+                    Esta es tu conversación privada con el equipo de SangreYa.
+                </p>
+            </div>
+
+            @for (mensaje of mensajes(); track mensaje.id) {
+
+            <article class="mensaje" [class.mensaje-propio]="mensaje.es_mio">
+
+                <div class="mensaje-autor">
+                    {{ mensaje.es_mio ? 'Vos' : mensaje.remitente_nombre }}
+                </div>
+
+                <div class="mensaje-burbuja">
+
+                    <p>{{ mensaje.contenido }}</p>
+
+                    @if (mensaje.recordatorio; as recordatorio) {
+                    <div class="recordatorio-info">
+                        <strong>
+                            Recordatorio:
+                            {{ recordatorio.tipo }}
+                        </strong>
+
+                        @if (recordatorio.campania_titulo) {
+                        <p>Campaña: {{ recordatorio.campania_titulo }}</p>
+                        }
+
+                        @if (recordatorio.fecha_hora) {
+                        <p>
+                            Fecha:
+                            {{ recordatorio.fecha_hora | date:'dd/MM/yyyy HH:mm' }}
+                        </p>
+                        }
+
+                        @if (recordatorio.ubicacion) {
+                        <p>Ubicación: {{ recordatorio.ubicacion }}</p>
+                        }
+
+                        @if (recordatorio.detalles) {
+                        <p>{{ recordatorio.detalles }}</p>
+                        }
+                    </div>
+                    }
+
+
+                    @for (adjunto of mensaje.adjuntos; track adjunto.id) {
+                    <button type="button" class="mensaje-adjunto"
+                        (click)="descargarAdjunto(adjunto.id, adjunto.nombre_original)">
+                        <span>📎</span>
+                        <span>{{ adjunto.nombre_original }}</span>
+                        <span>Descargar</span>
+                    </button>
+                    }
+
+
+                </div>
+
+                <span class="mensaje-fecha">
+                    {{ mensaje.fecha_envio | date:'dd/MM/yyyy HH:mm' }}
+                </span>
+
+            </article>
+
+            } @empty {
+
+            <div class="sin-mensajes">
+                <p>Todavía no hay mensajes en esta conversación.</p>
+            </div>
+
+            }
+
+        </div>
+
+        @if (chat.estado === 'Abierta') {
+
+        <form class="chat-formulario" (ngSubmit)="enviarMensaje()">
+            <textarea name="nuevoMensaje" [(ngModel)]="nuevoMensaje" placeholder="Escribí tu mensaje..." rows="3"
+                maxlength="5000" required></textarea>
+
+            <div class="chat-formulario-footer">
+                <span>Tu mensaje será enviado al equipo de SangreYa.</span>
+
+                <button type="submit" [disabled]="!nuevoMensaje.trim() || enviando()">
+                    {{ enviando() ? 'Enviando...' : 'Enviar mensaje ➤' }}
+                </button>
+            </div>
+        </form>
+
+        } @else {
+
+        <div class="chat-finalizado">
+
+            @if (chat.solicitud_reapertura) {
+            <p>
+                Tu solicitud de reapertura está pendiente de revisión.
+            </p>
+            } @else {
+            <p>
+                Esta conversación está finalizada y no admite nuevas respuestas.
+            </p>
+
+            <button type="button" (click)="solicitarReapertura()">
+                Solicitar reapertura
+            </button>
+            }
+
+        </div>
+
+        }
+
+    </main>
+
+    }
+
+</section>

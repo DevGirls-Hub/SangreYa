@@ -1,10 +1,10 @@
 from datetime import date
+import os
 
 from django.contrib.auth.hashers import make_password
 from django.db import migrations
 
 
-CONTRASENA_DEPLOY = 'Qwerty123.'
 
 USUARIOS_DEPLOY = [
     {
@@ -107,6 +107,12 @@ USUARIOS_DEPLOY = [
 
 
 def cargar_usuarios_deploy(apps, schema_editor):
+    contrasena = os.getenv('SANGREYA_TEST_USERS_PASSWORD')
+    if not contrasena:
+        raise RuntimeError(
+            'Definí SANGREYA_TEST_USERS_PASSWORD antes de aplicar esta migración.'
+        )
+
     Usuario = apps.get_model('usuarios', 'Usuario')
 
     for datos in USUARIOS_DEPLOY:
@@ -115,7 +121,7 @@ def cargar_usuarios_deploy(apps, schema_editor):
             defaults={
                 **datos,
                 'username': datos['email'],
-                'password': make_password(CONTRASENA_DEPLOY),
+                'password': make_password(contrasena),
             },
         )
 

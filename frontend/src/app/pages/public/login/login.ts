@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth/auth';
+import { TokenResponse } from '../../../models/auth.model';
 import {
   FormBuilder,
   FormGroup,
@@ -27,7 +28,7 @@ export class Login {
 
   loginForm: FormGroup;
 
-  mensaje = '';
+  mensaje = signal('');
   mostrarPassword = false;
 
   constructor(
@@ -63,7 +64,7 @@ export class Login {
 
   onSubmit() {
 
-    this.mensaje = '';
+    this.mensaje.set('');
 
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -75,7 +76,7 @@ export class Login {
       password: this.loginForm.value.password,
     }).subscribe({
 
-      next: (response: any) => {
+      next: (response: TokenResponse) => {
         
         localStorage.setItem('refresh_token', response.refresh);
         localStorage.setItem('rol', response.user.rol);
@@ -91,7 +92,13 @@ export class Login {
       },
       error: (error) => {
 
-        this.mensaje = error.error?.mensaje || 'Credenciales incorrectas';
+        this.mensaje.set(
+          error.status === 0
+            ? 'No se pudo conectar con el servicio. Intentá nuevamente más tarde.'
+            : error.error?.mensaje ||
+              error.error?.detail ||
+              'Credenciales incorrectas'
+        );
         this.loginForm.get('password')?.reset();
         this.loginForm.markAsUntouched();
 

@@ -19,6 +19,7 @@ export class CampaniaDetalle implements OnInit {
   cargando = signal(true);
   error = signal('');
   inscriptosCount = signal(0);
+  private campaniaId: string | null = null;
 
   constructor(
     private campaniaService: CampaniaService,
@@ -29,11 +30,21 @@ export class CampaniaDetalle implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+    this.campaniaId = this.route.snapshot.paramMap.get('id');
+    this.cargarCampania();
+  }
 
-    const obs = this.campaniaService.getCampania(id!);
+  cargarCampania(): void {
+    const campaniaId = this.campaniaId;
+    if (!campaniaId || !Number.isSafeInteger(Number(campaniaId)) || Number(campaniaId) <= 0) {
+      this.error.set('El identificador de la campaña no es válido.');
+      this.cargando.set(false);
+      return;
+    }
 
-    obs.subscribe({
+    this.cargando.set(true);
+    this.error.set('');
+    this.campaniaService.getCampania(campaniaId).subscribe({
       next: (data: Campania) => {
         this.campania.set(data);
         this.cargando.set(false);
@@ -41,7 +52,7 @@ export class CampaniaDetalle implements OnInit {
 
       },
 
-      error: (err: any) => {
+      error: () => {
         this.error.set('No se pudo cargar la campaña.');
         this.cargando.set(false);
       }
@@ -59,7 +70,7 @@ export class CampaniaDetalle implements OnInit {
 
   formatearFecha(fecha: string): string {
     return new Date(fecha).toLocaleDateString('es-AR', {
-      day: 'numeric', month: 'long', year: 'numeric'
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
     });
   }
 

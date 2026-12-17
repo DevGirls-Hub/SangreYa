@@ -1,11 +1,14 @@
 <div class="detalle-wrapper">
 
 @if (cargando()) {
-    <div class="estado-mensaje">Cargando campaña...</div>
+    <div class="estado-mensaje" role="status" aria-live="polite">Cargando campaña...</div>
 }
 
 @if (error()) {
-    <div class="estado-error">{{ error() }}</div>
+    <div class="estado-error" role="alert">
+        {{ error() }}
+        <button type="button" class="btn-reintentar" (click)="cargarCampania()">Reintentar</button>
+    </div>
 }
 
 @if (!cargando() && !error() && campania(); as campania) {

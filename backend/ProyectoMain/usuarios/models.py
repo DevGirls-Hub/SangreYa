@@ -55,6 +55,8 @@ class Usuario(AbstractUser):
 
     class Meta:
         db_table = 'usuarios'
+        verbose_name = 'Usuario'
+        verbose_name_plural = 'Usuarios'
 
     def __str__(self):
         return f"{self.nombre} {self.apellido}"

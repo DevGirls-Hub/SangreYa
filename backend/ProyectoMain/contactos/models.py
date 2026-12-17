@@ -19,6 +19,8 @@ class Contacto(models.Model):
     class Meta:
         db_table = 'contactos'
         ordering = ['tracked', '-fecha_creacion']
+        verbose_name = 'Contacto'
+        verbose_name_plural = 'Contactos'
 
     def __str__(self):
         return f'{self.motivo} - {self.correo_electronico}'

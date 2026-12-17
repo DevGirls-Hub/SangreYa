@@ -66,7 +66,7 @@ export class CampaniaService {
 
   private formatearFecha(fecha: string): string {
     return new Date(fecha).toLocaleDateString('es-AR', {
-      day: 'numeric', month: 'long', year: 'numeric'
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
     });
   }
 }

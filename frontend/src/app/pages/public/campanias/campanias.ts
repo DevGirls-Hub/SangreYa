@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Campania } from '../../../models/campania.model';
@@ -7,7 +8,7 @@ import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-campanias',
-  imports: [FormsModule, RouterModule],
+  imports: [DatePipe, FormsModule, RouterModule],
   templateUrl: './campanias.html',
   styleUrl: './campanias.css'
 })
@@ -23,6 +24,12 @@ export class Campanias implements OnInit {
   constructor(private campaniaService: CampaniaService) { }
 
   ngOnInit(): void {
+    this.cargarCampanias();
+  }
+
+  cargarCampanias(): void {
+    this.cargando.set(true);
+    this.error.set('');
     this.campaniaService.getCampanias().subscribe({
       next: (datos: Campania[]) => {
         this.campanias.set(datos);

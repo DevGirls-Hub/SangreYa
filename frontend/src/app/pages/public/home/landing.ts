@@ -21,6 +21,12 @@ export class Landing implements OnInit {
   ) {}
   
   ngOnInit(): void {
+    this.cargarCampanias();
+  }
+
+  cargarCampanias(): void {
+    this.cargando.set(true);
+    this.error.set('');
     this.campaniaService.getCampanias().subscribe({
       next: (datos: Campania[]) => {
         this.campanias.set(datos.filter(
@@ -37,7 +43,7 @@ export class Landing implements OnInit {
   }
   formatearFecha(fecha: string): string {
       return new Date(fecha).toLocaleDateString('es-AR', {
-        day: 'numeric', month: 'long'
+        day: 'numeric', month: 'long', timeZone: 'UTC'
       });
     }
 }

@@ -1,3 +1,4 @@
+
 import hashlib
 
 from rest_framework.throttling import SimpleRateThrottle
@@ -85,3 +86,8 @@ class LoginAttemptThrottle(AccountIPRateThrottle):
 class PasswordRecoveryThrottle(AccountIPRateThrottle):
     scope = 'password_recovery'
     rate = '3/1h'
+
+
+class PasswordResetConfirmThrottle(AccountIPRateThrottle):
+    scope = 'password_reset_confirm'
+    rate = '10/15m'

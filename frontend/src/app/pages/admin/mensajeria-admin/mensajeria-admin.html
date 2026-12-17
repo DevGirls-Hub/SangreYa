@@ -1,0 +1,412 @@
+<div class="mensajeria-admin">
+
+    <div class="pagina-header">
+        <div>
+            <h1>Mensajería</h1>
+            <p>Administrá las conversaciones con los donantes.</p>
+        </div>
+
+        <div class="pagina-header-actions">
+            <button type="button" class="btn-actualizar" (click)="cargarDatos()">
+                Actualizar
+            </button>
+            <button type="button" class="btn-envio-masivo" (click)="abrirEnvioMasivo()">
+                + Nuevo envío masivo
+            </button>
+        </div>
+    </div>
+
+    <div class="resumen-grid">
+
+        <div class="resumen-card">
+            <span>Total de conversaciones</span>
+            <strong>{{ cargando ? '…' : error ? '—' : conversaciones.length }}</strong>
+        </div>
+
+        <div class="resumen-card">
+            <span>Mensajes sin leer</span>
+            <strong>{{ cargandoResumen ? '…' : errorResumen ? '—' : resumen?.mensajes_no_leidos ?? 0 }}</strong>
+        </div>
+
+        <div class="resumen-card">
+            <span>Conversaciones sin leer</span>
+            <strong>{{ cargandoResumen ? '…' : errorResumen ? '—' : resumen?.conversaciones_no_leidas ?? 0 }}</strong>
+        </div>
+
+    </div>
+
+    @if (errorResumen) {
+    <div class="estado-resumen error" role="alert">
+        {{ errorResumen }}
+        <button type="button" (click)="cargarDatos()">Reintentar</button>
+    </div>
+    }
+
+    @if (mostrarFormularioMasivo) {
+
+    <section class="envio-masivo-panel">
+
+        <div class="envio-masivo-header">
+            <div>
+                <h2>Nuevo envío masivo</h2>
+                <p>
+                    Cada destinatario recibirá una conversación privada independiente.
+                </p>
+            </div>
+
+            <button type="button" class="btn-cerrar-masivo" (click)="cerrarEnvioMasivo()" [disabled]="enviandoMasivo">
+                ×
+            </button>
+        </div>
+
+        <div class="campo-masivo">
+            <label for="asuntoMasivo">Asunto</label>
+
+            <input id="asuntoMasivo" type="text" [(ngModel)]="asuntoMasivo" maxlength="120"
+                placeholder="Ej.: Información importante para donantes">
+
+            <small>{{ asuntoMasivo.length }}/120 caracteres</small>
+        </div>
+
+        <div class="campo-masivo">
+            <label for="categoriaMasiva">Categoría</label>
+
+            <select id="categoriaMasiva" [(ngModel)]="categoriaMasiva">
+                @for (categoria of categorias; track categoria) {
+                <option [value]="categoria">{{ categoria }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="campo-masivo">
+            <label for="contenidoMasivo">Mensaje</label>
+
+            <textarea id="contenidoMasivo" [(ngModel)]="contenidoMasivo" rows="4"
+                placeholder="Escribí el mensaje que recibirán los destinatarios..."></textarea>
+        </div>
+
+        <div class="seleccion-destinatarios">
+
+            <div class="destinatarios-header">
+                <div>
+                    <h3>Destinatarios</h3>
+                    <p>
+                        Seleccionados:
+                        <strong>{{ destinatariosSeleccionados.length }}/50</strong>
+                    </p>
+                </div>
+
+                <button type="button" (click)="seleccionarTodosVisibles()"
+                    [disabled]="destinatariosSeleccionados.length >= 50">
+                    Seleccionar visibles
+                </button>
+            </div>
+
+            <input class="busqueda-destinatarios" type="text" [(ngModel)]="busquedaDestinatarios"
+                placeholder="Buscar por nombre, email o DNI...">
+
+            <button type="button" class="btn-limpiar-destinatarios" (click)="limpiarDestinatarios()">
+                Limpiar selección
+            </button>
+
+            @if (cargandoUsuarios) {
+            <div class="estado-destinatarios" role="status" aria-live="polite">
+                Cargando usuarios...
+            </div>
+            }
+
+            @else if (errorUsuarios) {
+            <div class="estado-destinatarios error" role="alert">
+                {{ errorUsuarios }}
+                <button type="button" (click)="cargarUsuariosDisponibles()">Reintentar</button>
+            </div>
+            }
+
+            @else if (usuariosFiltrados.length === 0) {
+            <div class="estado-destinatarios">
+                No se encontraron usuarios.
+            </div>
+            }
+
+            @else {
+
+            <div class="lista-destinatarios">
+
+                @for (usuario of usuariosFiltrados; track usuario.id) {
+
+                <label class="destinatario-item">
+
+                    <input type="checkbox" [checked]="destinatarioSeleccionado(usuario.id)" (change)="cambiarDestinatario(
+                  usuario.id,
+                  $any($event.target).checked
+                )" [disabled]="
+                  !destinatarioSeleccionado(usuario.id) &&
+                  destinatariosSeleccionados.length >= 50
+                ">
+
+                    <span>
+                        <strong>
+                            {{ usuario.nombre }} {{ usuario.apellido }}
+                        </strong>
+
+                        <small>{{ usuario.email }} · DNI: {{ usuario.dni }}</small>
+                    </span>
+
+                </label>
+
+                }
+
+            </div>
+            }
+
+        </div>
+
+        <div class="acciones-envio-masivo">
+
+            <button type="button" class="btn-cancelar-masivo" (click)="cerrarEnvioMasivo()" [disabled]="enviandoMasivo">
+                Cancelar
+            </button>
+
+            <button type="button" class="btn-confirmar-masivo" (click)="enviarMensajeMasivo()" [disabled]="
+                    enviandoMasivo ||
+                    cargandoUsuarios ||
+                    !asuntoMasivo.trim() ||
+                    !contenidoMasivo.trim() ||
+                    destinatariosSeleccionados.length === 0
+                ">
+                {{ enviandoMasivo ? 'Enviando...' : 'Enviar a destinatarios' }}
+            </button>
+
+        </div>
+
+    </section>
+    }
+
+
+    <section class="historial-panel">
+
+        <div class="historial-header">
+
+            <div>
+                <h2>Historial de envíos masivos</h2>
+                <p>Consultá las comunicaciones enviadas a múltiples donantes.</p>
+            </div>
+
+            <button type="button" class="btn-historial" (click)="abrirHistorial()">
+                {{ mostrarHistorial ? 'Ocultar historial' : 'Ver historial' }}
+            </button>
+
+        </div>
+
+        @if (mostrarHistorial) {
+
+        @if (cargandoHistorial) {
+        <div class="estado-historial" role="status" aria-live="polite">
+            Cargando historial...
+        </div>
+        }
+
+        @else if (errorHistorial) {
+        <div class="estado-historial error" role="alert">
+            {{ errorHistorial }}
+            <button type="button" (click)="cargarHistorial()">Reintentar</button>
+        </div>
+        }
+
+        @else if (historialEnvios.length === 0) {
+        <div class="estado-historial">
+            Todavía no hay envíos masivos registrados.
+        </div>
+        }
+
+        @else {
+
+        <div class="lista-historial">
+
+            @for (envio of historialEnvios; track envio.id) {
+
+            <details class="historial-item">
+
+                <summary>
+
+                    <div class="historial-resumen">
+                        <strong>{{ envio.asunto }}</strong>
+
+                        <span>{{ envio.categoria }}</span>
+                    </div>
+
+                    <div class="historial-datos">
+                        <span>
+                            {{ envio.cantidad_destinatarios }} destinatarios
+                        </span>
+
+                        <span>
+                            {{ envio.creado_en | date:'dd/MM/yyyy HH:mm' }}
+                        </span>
+                    </div>
+
+                </summary>
+
+                <div class="historial-detalle">
+
+                    <div class="dato-historial">
+                        <span>Administrador</span>
+                        <strong>{{ envio.administrador_nombre }}</strong>
+                    </div>
+
+                    <div class="dato-historial">
+                        <span>Mensaje enviado</span>
+                        <p>{{ envio.contenido }}</p>
+                    </div>
+
+                    <h4>Destinatarios</h4>
+
+                    <div class="destinatarios-historial">
+
+                        @for (
+                        destinatario of envio.destinatarios;
+                        track destinatario.id
+                        ) {
+
+                        <div class="destinatario-historial">
+
+                            <div>
+                                <strong>{{ destinatario.usuario_nombre }}</strong>
+
+                                <small>
+                                    Enviado:
+                                    {{ destinatario.enviado_en | date:'dd/MM/yyyy HH:mm' }}
+                                </small>
+                            </div>
+
+                            <a [routerLink]="[
+                        '/admin/mensajeria',
+                        destinatario.conversacion
+                      ]">
+                                Ver conversación →
+                            </a>
+
+                        </div>
+
+                        }
+
+                    </div>
+
+                </div>
+
+            </details>
+
+            }
+
+        </div>
+
+        }
+
+        }
+
+    </section>
+
+
+    <section class="conversaciones-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Conversaciones</h2>
+                <p>Mensajes recibidos y enviados.</p>
+            </div>
+        </div>
+
+        <div class="filtros">
+
+            <input type="text" [(ngModel)]="busqueda" placeholder="Buscar por usuario o asunto...">
+
+            <select [(ngModel)]="filtroEstado">
+                <option value="Todas">Todos los estados</option>
+                <option value="Abierta">Abiertas</option>
+                <option value="Finalizada">Finalizadas</option>
+            </select>
+
+        </div>
+
+        @if (cargando) {
+        <div class="estado-mensajes" role="status" aria-live="polite">
+            Cargando conversaciones...
+        </div>
+        }
+
+        @else if (error) {
+        <div class="estado-mensajes error" role="alert">
+            {{ error }}
+            <button type="button" (click)="cargarDatos()">Reintentar</button>
+        </div>
+        }
+
+        @else if (conversacionesFiltradas.length === 0) {
+        <div class="estado-mensajes">
+            No hay conversaciones para mostrar.
+        </div>
+        }
+
+        @else {
+
+        <div class="tabla-conversaciones">
+
+            @for (conversacion of conversacionesFiltradas; track conversacion.id) {
+
+            <a class="conversacion-item" [routerLink]="['/admin/mensajeria', conversacion.id]">
+
+                <div class="conversacion-info">
+
+                    <div class="conversacion-titulo">
+                        <h3>{{ conversacion.asunto }}</h3>
+
+                        @if (tieneMensajeNoLeido(conversacion)) {
+                        <span class="indicador-no-leido"></span>
+                        }
+                    </div>
+
+                    <p class="usuario">
+                        {{ conversacion.usuario_nombre }}
+                    </p>
+
+                    <p class="categoria">
+                        {{ conversacion.categoria }}
+                    </p>
+
+                    @if (conversacion.ultimo_mensaje) {
+                    <p class="ultimo-mensaje">
+                        {{ conversacion.ultimo_mensaje.contenido }}
+                    </p>
+                    }
+
+                </div>
+
+                <div class="conversacion-meta">
+
+                    <span class="estado" [class.abierta]="conversacion.estado === 'Abierta'"
+                        [class.finalizada]="conversacion.estado === 'Finalizada'">
+                        {{ conversacion.estado }}
+                    </span>
+
+                    <span class="fecha">
+                        {{ conversacion.actualizada_en | date:'dd/MM/yyyy HH:mm' }}
+                    </span>
+
+                    <span class="responsable">
+                        Responsable:
+                        {{ conversacion.responsable_admin_nombre || 'Sin asignar' }}
+                    </span>
+
+                </div>
+
+            </a>
+
+            }
+
+        </div>
+
+        }
+
+    </section>
+
+</div>

@@ -7,8 +7,8 @@
             <form [formGroup]="registroForm" (ngSubmit)="onSubmit()">
 
                 <div class="input-group">
-                    <label>Usuario</label>
-                    <input type="text" placeholder="Usuario" formControlName="username">
+                    <label for="registro-username">Usuario</label>
+                    <input id="registro-username" type="text" placeholder="Usuario" formControlName="username" autocomplete="username">
                     @if (registroForm.get('username')?.invalid && registroForm.get('username')?.touched) {
                     <small class="error">
                         @if (registroForm.get('username')?.errors?.['required']) { El usuario es obligatorio }
@@ -18,24 +18,24 @@
                 </div>
 
                 <div class="input-group">
-                    <label>Nombre</label>
-                    <input type="text" placeholder="Nombre" formControlName="nombre">
+                    <label for="registro-nombre">Nombre</label>
+                    <input id="registro-nombre" type="text" placeholder="Nombre" formControlName="nombre" autocomplete="given-name">
                     @if (registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched) {
                     <small class="error">El nombre es obligatorio</small>
                     }
                 </div>
 
                 <div class="input-group">
-                    <label>Apellido</label>
-                    <input type="text" placeholder="Apellido" formControlName="apellido">
+                    <label for="registro-apellido">Apellido</label>
+                    <input id="registro-apellido" type="text" placeholder="Apellido" formControlName="apellido" autocomplete="family-name">
                     @if (registroForm.get('apellido')?.invalid && registroForm.get('apellido')?.touched) {
                     <small class="error">El apellido es obligatorio</small>
                     }
                 </div>
 
                 <div class="input-group">
-                    <label>DNI</label>
-                    <input type="text" placeholder="DNI" formControlName="dni">
+                    <label for="registro-dni">DNI</label>
+                    <input id="registro-dni" type="text" placeholder="DNI" formControlName="dni">
                     @if (registroForm.get('dni')?.invalid && registroForm.get('dni')?.touched) {
                     <small class="error">
                         @if (registroForm.get('dni')?.errors?.['required']) { El DNI es obligatorio }
@@ -46,8 +46,8 @@
                 </div>
 
                 <div class="input-group">
-                    <label>Email</label>
-                    <input type="email" placeholder="Email" formControlName="email">
+                    <label for="registro-email">Email</label>
+                    <input id="registro-email" type="email" placeholder="Email" formControlName="email" autocomplete="email">
                     @if (registroForm.get('email')?.invalid && registroForm.get('email')?.touched) {
                     <small class="error">
                         @if (registroForm.get('email')?.errors?.['required']) { El email es obligatorio }
@@ -57,9 +57,9 @@
                 </div>
 
                 <div class="input-group">
-                    <label>Contraseña</label>
+                    <label for="registro-password">Contraseña</label>
                     <div class="password-field">
-                        <input [type]="mostrarPassword ? 'text' : 'password'" placeholder="Contraseña" formControlName="password" autocomplete="new-password" (paste)="$event.preventDefault()" (drop)="$event.preventDefault()">
+                        <input id="registro-password" [type]="mostrarPassword ? 'text' : 'password'" placeholder="Contraseña" formControlName="password" autocomplete="new-password">
                         <button type="button" class="password-toggle" [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'" [attr.aria-pressed]="mostrarPassword" (click)="mostrarPassword = !mostrarPassword">
                             {{ mostrarPassword ? 'Ocultar' : 'Mostrar' }}
                         </button>
@@ -76,9 +76,9 @@
                 </div>
 
                 <div class="input-group">
-                    <label>Repetir contraseña</label>
+                    <label for="registro-confirmar-password">Repetir contraseña</label>
                     <div class="password-field">
-                        <input [type]="mostrarConfirmarPassword ? 'text' : 'password'" placeholder="Repetir contraseña" formControlName="confirmar_password" autocomplete="new-password" (paste)="$event.preventDefault()" (drop)="$event.preventDefault()">
+                        <input id="registro-confirmar-password" [type]="mostrarConfirmarPassword ? 'text' : 'password'" placeholder="Repetir contraseña" formControlName="confirmar_password" autocomplete="new-password">
                         <button type="button" class="password-toggle" [attr.aria-label]="mostrarConfirmarPassword ? 'Ocultar contraseña repetida' : 'Mostrar contraseña repetida'" [attr.aria-pressed]="mostrarConfirmarPassword" (click)="mostrarConfirmarPassword = !mostrarConfirmarPassword">
                             {{ mostrarConfirmarPassword ? 'Ocultar' : 'Mostrar' }}
                         </button>
@@ -97,8 +97,8 @@
                 </div>
 
                 <div class="input-group">
-                    <label>Fecha de nacimiento</label>
-                    <input type="date" formControlName="fecha_nacimiento">
+                    <label for="registro-fecha-nacimiento">Fecha de nacimiento</label>
+                    <input id="registro-fecha-nacimiento" type="date" formControlName="fecha_nacimiento" autocomplete="bday">
                     @if (registroForm.get('fecha_nacimiento')?.invalid && registroForm.get('fecha_nacimiento')?.touched) {
                     <small class="error">La fecha de nacimiento es obligatoria</small>
                     }
@@ -112,7 +112,7 @@
                 </button>
 
                 @if (mensaje) { <p class="mensaje-ok">{{ mensaje }}</p> }
-                @if (error) { <p class="mensaje-error">{{ error }}</p> }
+                @if (error) { <p class="mensaje-error" role="alert">{{ error }}</p> }
 
             </form>
         </div>

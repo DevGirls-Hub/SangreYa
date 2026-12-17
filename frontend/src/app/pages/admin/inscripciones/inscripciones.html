@@ -7,15 +7,18 @@
     </div>
   </header>
 
-  @if (error()) {
-    <p class="estado estado--error">{{ error() }}</p>
+  @if (errorCampanias()) {
+    <div class="estado estado--error" role="alert">
+      {{ errorCampanias() }}
+      <button type="button" (click)="cargarCampanias()">Reintentar campañas</button>
+    </div>
   }
 
   <div class="inscripciones-admin-layout">
     <section class="campanias-panel">
       <h2>Campañas</h2>
       @if (cargandoCampanias()) {
-        <p class="estado">Cargando campañas...</p>
+        <p class="estado" role="status" aria-live="polite">Cargando campañas...</p>
       } @else {
         <div class="campanias-lista">
           @for (campania of campanias(); track campania.id) {
@@ -39,8 +42,13 @@
     </section>
 
     <section class="inscriptos-panel">
-      @if (cargandoDetalle()) {
-        <p class="estado">Cargando personas inscriptas...</p>
+      @if (errorDetalle()) {
+        <div class="estado estado--error" role="alert">
+          {{ errorDetalle() }}
+          <button type="button" (click)="reintentarDetalle()">Reintentar</button>
+        </div>
+      } @else if (cargandoDetalle()) {
+        <p class="estado" role="status" aria-live="polite">Cargando personas inscriptas...</p>
       } @else if (seleccion(); as detalle) {
         <header class="detalle-header">
           <div>

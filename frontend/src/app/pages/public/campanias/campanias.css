@@ -176,6 +176,18 @@
     padding: 48px 0;
 }
 
+.campanias__error button,
+.btn-reintentar {
+    margin-left: 12px;
+    padding: 8px 12px;
+    border: 1px solid currentColor;
+    border-radius: 7px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
 .campanias__vacio {
     color: #888;
     font-size: 15px;
