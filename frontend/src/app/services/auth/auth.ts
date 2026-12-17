@@ -5,6 +5,7 @@ import {
   LoginPayload,
   RecuperarPasswordPayload,
   RegistroPayload,
+  RestablecerPasswordPayload,
   TokenResponse,
 } from '../../models/auth.model';
 
@@ -39,6 +40,15 @@ export class AuthService {
   ): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(
       `${this.apiUrl}/usuarios/recuperar-password/`,
+      payload,
+    );
+  }
+
+  restablecerPassword(
+    payload: RestablecerPasswordPayload,
+  ): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(
+      `${this.apiUrl}/usuarios/restablecer-password/`,
       payload,
     );
   }

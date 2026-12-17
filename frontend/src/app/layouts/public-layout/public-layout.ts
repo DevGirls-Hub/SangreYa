@@ -6,6 +6,7 @@ import { filter } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { interval, Subscription } from 'rxjs';
 
+import { AuthService } from '../../services/auth/auth';
 import { MensajeriaService } from '../../services/mensajeria/mensajeria.service';
 import {
   Notificacion,
@@ -34,6 +35,7 @@ export class PublicLayout implements OnInit, OnDestroy {
   constructor(
     private router: Router,
     private location: Location,
+    private authService: AuthService,
     private mensajeriaService: MensajeriaService,
     private changeDetector: ChangeDetectorRef,
   ) {
@@ -72,7 +74,7 @@ export class PublicLayout implements OnInit, OnDestroy {
   }
 
   logout(): void {
-    localStorage.clear();
+    this.authService.logout();
     this.router.navigate(['/']);
   }
 

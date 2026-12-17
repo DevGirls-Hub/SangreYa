@@ -9,6 +9,7 @@ import {
 
 import { interval, Subscription } from 'rxjs';
 
+import { AuthService } from '../../services/auth/auth';
 import { MensajeriaService } from '../../services/mensajeria/mensajeria.service';
 import {
     Notificacion,
@@ -30,6 +31,7 @@ export class AdminLayout implements OnInit, OnDestroy {
 
     constructor(
         private router: Router,
+        private authService: AuthService,
         private mensajeriaService: MensajeriaService,
         private changeDetector: ChangeDetectorRef,
     ) { }
@@ -120,10 +122,7 @@ export class AdminLayout implements OnInit, OnDestroy {
     }
 
     confirmarLogout(): void {
-        localStorage.removeItem('access_token');
-        localStorage.removeItem('refresh_token');
-        localStorage.removeItem('rol');
-
+        this.authService.logout();
         this.router.navigate(['/login']);
     }
 
