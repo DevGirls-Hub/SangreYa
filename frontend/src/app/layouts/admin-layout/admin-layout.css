@@ -275,7 +275,6 @@
 
 .notificaciones-admin {
     position: relative;
-    padding: 12px 18px;
     z-index: 20;
 }
 
@@ -283,25 +282,42 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text);
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid rgba(192, 57, 43, 0.18);
+    border-radius: 14px;
+    background: rgba(192, 57, 43, 0.05);
+    color: var(--text-mid);
     font: inherit;
+    font-weight: 600;
     text-align: left;
     cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-notificaciones:hover {
-    background: rgba(192, 57, 43, 0.08);
+.btn-notificaciones:hover,
+.btn-notificaciones[aria-expanded="true"] {
+    border-color: rgba(192, 57, 43, 0.35);
+    background: rgba(192, 57, 43, 0.09);
+    color: var(--red-dark);
+}
+
+.btn-notificaciones:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+.icon-notificaciones {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
     color: var(--red);
 }
 
-.campanita {
-    font-size: 20px;
+.btn-notificaciones > span:nth-child(2) {
+    flex: 1;
 }
 
 .contador-notificaciones {
@@ -312,7 +328,7 @@
     height: 20px;
     padding: 0 5px;
     border-radius: 20px;
-    background: #e74c3c;
+    background: var(--red);
     color: white;
     font-size: 11px;
     font-weight: 700;
@@ -320,10 +336,10 @@
 
 .panel-notificaciones {
     position: absolute;
-    top: 100%;
-    left: 12px;
-    width: min(340px, calc(100vw - 30px));
-    max-height: 400px;
+    top: calc(100% + 8px);
+    left: 0;
+    width: min(340px, calc(100vw - 40px));
+    max-height: min(400px, calc(100vh - 40px));
     overflow-y: auto;
     background: white;
     color: #292929;
