@@ -35,6 +35,8 @@ class Campania(models.Model):
 
     class Meta:
         db_table = 'campanias'
+        verbose_name = 'Campaña'
+        verbose_name_plural = 'Campañas'
 
     def __str__(self):
         return self.titulo

@@ -101,3 +101,264 @@ body {
   background-color: var(--white) !important;
 }
 }
+
+.admin-layout .pagina-header {
+  flex-wrap: wrap;
+}
+
+.admin-layout .pagina-header > div:first-child {
+  flex: 1;
+  min-width: 220px;
+}
+
+.admin-layout .pagina-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-layout .pagina-header-actions button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  white-space: normal;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-layout .btn-actualizar {
+  border: 1px solid rgba(192, 57, 43, 0.35);
+  background: white;
+  color: var(--red, #a92735);
+}
+
+.admin-layout .btn-actualizar:hover {
+  border-color: var(--red, #a92735);
+  background: #fff5f5;
+}
+
+.admin-layout .btn-envio-masivo {
+  border: 1px solid var(--red, #a92735);
+  background: var(--red, #a92735);
+  color: white;
+}
+
+.admin-layout .btn-envio-masivo:hover {
+  border-color: var(--red-dark, #922b21);
+  background: var(--red-dark, #922b21);
+}
+
+@media (max-width: 768px) {
+  .admin-layout .pagina-header-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-layout .pagina-header-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-layout .pagina-header-actions button {
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}
+
+
+/* =========================================
+  MODAL NUEVA CONSULTA - SANGREYA
+========================================= */
+
+.sangreya-consulta-modal {
+    border-radius: 16px !important;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.sangreya-consulta-modal *,
+.sangreya-consulta-modal *::before,
+.sangreya-consulta-modal *::after {
+    box-sizing: border-box;
+}
+
+.sangreya-consulta-titulo {
+    color: #333333 !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 20px !important;
+}
+
+/* Contenedor del formulario */
+
+.sangreya-consulta-modal .consulta-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 0 4px;
+}
+
+/* Input y select */
+
+.sangreya-consulta-modal .consulta-input,
+.sangreya-consulta-modal .consulta-select,
+.sangreya-consulta-modal .consulta-textarea {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 0;
+    padding: 11px 13px;
+
+    border: 1px solid #d5d5d5;
+    border-radius: 7px;
+
+    background-color: #ffffff;
+    color: #333333;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+
+    box-shadow: none;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+/* Altura del input */
+
+.sangreya-consulta-modal .consulta-input {
+    height: 44px;
+}
+
+/* Select */
+
+.sangreya-consulta-modal .consulta-select {
+    height: 44px;
+    cursor: pointer;
+}
+
+/* Textarea */
+
+.sangreya-consulta-modal .consulta-textarea {
+    height: 110px;
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Placeholder */
+
+.sangreya-consulta-modal .consulta-input::placeholder,
+.sangreya-consulta-modal .consulta-textarea::placeholder {
+    color: #aaaaaa;
+}
+
+/* Focus */
+
+.sangreya-consulta-modal .consulta-input:focus,
+.sangreya-consulta-modal .consulta-select:focus,
+.sangreya-consulta-modal .consulta-textarea:focus {
+    border-color: #c0392b;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, .12);
+}
+
+/* Botones */
+
+.sangreya-consulta-modal .swal2-actions {
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.sangreya-consulta-confirmar,
+.sangreya-consulta-cancelar {
+    padding: 11px 19px !important;
+    border: none !important;
+    border-radius: 6px !important;
+
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.sangreya-consulta-confirmar {
+    background-color: #c0392b !important;
+    color: white !important;
+}
+
+.sangreya-consulta-confirmar:hover {
+    background-color: #a93226 !important;
+    transform: translateY(-1px);
+}
+
+.sangreya-consulta-cancelar {
+    background-color: #7b8790 !important;
+    color: white !important;
+}
+
+.sangreya-consulta-cancelar:hover {
+    background-color: #626e76 !important;
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .sangreya-consulta-modal {
+        width: calc(100% - 24px) !important;
+        padding: 22px 16px !important;
+    }
+
+    .sangreya-consulta-modal .consulta-form {
+        padding: 0;
+    }
+
+    .sangreya-consulta-modal .consulta-input,
+    .sangreya-consulta-modal .consulta-select,
+    .sangreya-consulta-modal .consulta-textarea {
+        max-width: 100%;
+    }
+}
+
+/* Opciones del desplegable de categorías */
+.sangreya-consulta-modal .consulta-select option {
+    font-size: 28px !important;
+    font-family: inherit;
+    padding: 10px;
+    color: #aaaaaa;
+}
+
+/* Color del texto del select */
+.sangreya-consulta-modal .consulta-select {
+    color: #aaaaaa !important;
+}
+
+/* Color del placeholder */
+.sangreya-consulta-modal .consulta-select:invalid {
+    color: #aaaaaa !important;
+}
+
+/* Opciones al desplegar */
+.sangreya-consulta-modal .consulta-select option {
+    color: #7e7d7d;
+    background-color: #ffffff;
+}
+
+/* Cuando se selecciona una categoría */
+.sangreya-consulta-modal .consulta-select:valid {
+    color: #333333 !important;
+}
+

@@ -1,11 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   CampaniaGrafico,
   DashboardViewModel,
   DonantesGrafico,
 } from '../../../models/dashboard.model';
 import { DashboardService } from '../../../services/dashboard/dashboard.service';
-import { map, shareReplay } from 'rxjs/operators';
+import { BehaviorSubject, catchError, map, of, shareReplay, switchMap } from 'rxjs';
 import { Router } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
 
@@ -19,16 +19,29 @@ export class AdminDashboard {
 
   private dashboardService = inject(DashboardService);
   private router = inject(Router);
+  private recargarDashboard$ = new BehaviorSubject<void>(undefined);
 
-  dashboardData$ = this.dashboardService.obtenerDashboard().pipe(
-    map(data => {
-      const campanias_por_tipo = this.agruparCampanias(data.campanias_por_estado);
-      return {
-        ...data,
-        campanias_por_tipo,
-        conicGradient: this.generarConicGradient(campanias_por_tipo),
-        meses: this.transformarDonantesPorMes(data.donantes_por_mes)
-      } as DashboardViewModel;
+  error = signal('');
+
+  dashboardData$ = this.recargarDashboard$.pipe(
+    switchMap(() => {
+      this.error.set('');
+      return this.dashboardService.obtenerDashboard().pipe(
+        map(data => {
+          const campanias_por_tipo = this.agruparCampanias(data.campanias_por_estado);
+          return {
+            ...data,
+            campanias_por_tipo,
+            conicGradient: this.generarConicGradient(campanias_por_tipo),
+            meses: this.transformarDonantesPorMes(data.donantes_por_mes)
+          } as DashboardViewModel;
+        }),
+        catchError(error => {
+          console.error('Error al cargar el dashboard:', error);
+          this.error.set('No se pudo cargar el dashboard.');
+          return of(null);
+        })
+      );
     }),
     shareReplay(1)
   );
@@ -125,6 +138,10 @@ export class AdminDashboard {
 
   cerrarModal(): void {
     this.modalAbierto = null;
+  }
+
+  recargarDashboard(): void {
+    this.recargarDashboard$.next();
   }
 
   crearCampania(): void {

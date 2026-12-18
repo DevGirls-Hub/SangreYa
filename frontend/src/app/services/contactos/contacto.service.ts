@@ -2,11 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Contacto, NuevoContacto } from '../../models/contacto.model';
+import { environment } from '../../../environments/environment';
 
 
 @Injectable({ providedIn: 'root' })
 export class ContactoService {
-  private readonly apiUrl = 'https://irinap34.pythonanywhere.com/contactos/';
+  private readonly apiUrl = `${environment.apiUrl}/contactos/`;
 
   constructor(private http: HttpClient) {}
 

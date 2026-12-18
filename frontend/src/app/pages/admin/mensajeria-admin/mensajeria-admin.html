@@ -6,34 +6,41 @@
             <p>Administrá las conversaciones con los donantes.</p>
         </div>
 
-        <button class="btn-actualizar" (click)="cargarDatos()">
-            Actualizar
-        </button>
-
-        <button class="btn-envio-masivo" (click)="abrirEnvioMasivo()">
-            + Nuevo envío masivo
-        </button>
-
+        <div class="pagina-header-actions">
+            <button type="button" class="btn-actualizar" (click)="cargarDatos()">
+                Actualizar
+            </button>
+            <button type="button" class="btn-envio-masivo" (click)="abrirEnvioMasivo()">
+                + Nuevo envío masivo
+            </button>
+        </div>
     </div>
 
     <div class="resumen-grid">
 
         <div class="resumen-card">
             <span>Total de conversaciones</span>
-            <strong>{{ conversaciones.length }}</strong>
+            <strong>{{ cargando ? '…' : error ? '—' : conversaciones.length }}</strong>
         </div>
 
         <div class="resumen-card">
             <span>Mensajes sin leer</span>
-            <strong>{{ resumen?.mensajes_no_leidos ?? 0 }}</strong>
+            <strong>{{ cargandoResumen ? '…' : errorResumen ? '—' : resumen?.mensajes_no_leidos ?? 0 }}</strong>
         </div>
 
         <div class="resumen-card">
             <span>Conversaciones sin leer</span>
-            <strong>{{ resumen?.conversaciones_no_leidas ?? 0 }}</strong>
+            <strong>{{ cargandoResumen ? '…' : errorResumen ? '—' : resumen?.conversaciones_no_leidas ?? 0 }}</strong>
         </div>
 
     </div>
+
+    @if (errorResumen) {
+    <div class="estado-resumen error" role="alert">
+        {{ errorResumen }}
+        <button type="button" (click)="cargarDatos()">Reintentar</button>
+    </div>
+    }
 
     @if (mostrarFormularioMasivo) {
 
@@ -103,8 +110,15 @@
             </button>
 
             @if (cargandoUsuarios) {
-            <div class="estado-destinatarios">
+            <div class="estado-destinatarios" role="status" aria-live="polite">
                 Cargando usuarios...
+            </div>
+            }
+
+            @else if (errorUsuarios) {
+            <div class="estado-destinatarios error" role="alert">
+                {{ errorUsuarios }}
+                <button type="button" (click)="cargarUsuariosDisponibles()">Reintentar</button>
             </div>
             }
 
@@ -187,8 +201,15 @@
         @if (mostrarHistorial) {
 
         @if (cargandoHistorial) {
-        <div class="estado-historial">
+        <div class="estado-historial" role="status" aria-live="polite">
             Cargando historial...
+        </div>
+        }
+
+        @else if (errorHistorial) {
+        <div class="estado-historial error" role="alert">
+            {{ errorHistorial }}
+            <button type="button" (click)="cargarHistorial()">Reintentar</button>
         </div>
         }
 
@@ -308,14 +329,15 @@
         </div>
 
         @if (cargando) {
-        <div class="estado-mensajes">
+        <div class="estado-mensajes" role="status" aria-live="polite">
             Cargando conversaciones...
         </div>
         }
 
         @else if (error) {
-        <div class="estado-mensajes error">
+        <div class="estado-mensajes error" role="alert">
             {{ error }}
+            <button type="button" (click)="cargarDatos()">Reintentar</button>
         </div>
         }
 

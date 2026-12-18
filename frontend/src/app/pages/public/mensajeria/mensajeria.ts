@@ -68,28 +68,50 @@ export class Mensajeria implements OnInit {
     Swal.fire({
       title: 'Nueva consulta',
       html: `
-        <input id="asunto" class="swal2-input"
-          placeholder="Asunto de la consulta" maxlength="120">
+        <div class="consulta-form">
 
-        <select id="categoria" class="swal2-select">
-          <option value="">Seleccioná una categoría</option>
-          <option value="Consultas generales">Consultas generales</option>
-          <option value="Donación de sangre">Donación de sangre</option>
-          <option value="Campañas de donación">Campañas de donación</option>
-          <option value="Turnos y coordinación">Turnos y coordinación</option>
-          <option value="Documentación">Documentación</option>
-          <option value="Centros de salud">Centros de salud</option>
-          <option value="Problemas con la cuenta">Problemas con la cuenta</option>
-        </select>
+          <input id="asunto"
+            class="consulta-input"
+            type="text"
+            placeholder="Asunto de la consulta"
+            aria-label="Asunto de la consulta"
+            maxlength="120"
+            required>
 
-        <textarea id="mensaje" class="swal2-textarea"
-          placeholder="Escribí tu consulta"></textarea>
+          <select id="categoria"
+            class="consulta-select"
+            aria-label="Categoría de la consulta"
+            required>
+            <option value="" selected disabled hidden>
+              Seleccioná una categoría
+            </option>
+            <option value="Consultas generales">Consultas generales</option>
+            <option value="Donación de sangre">Donación de sangre</option>
+            <option value="Campañas de donación">Campañas de donación</option>
+            <option value="Turnos y coordinación">Turnos y coordinación</option>
+            <option value="Documentación">Documentación</option>
+            <option value="Centros de salud">Centros de salud</option>
+            <option value="Problemas con la cuenta">Problemas con la cuenta</option>
+          </select>
+
+          <textarea id="mensaje" class="consulta-textarea" placeholder="Escribí tu consulta" aria-label="Mensaje de la consulta" maxlength="5000" required></textarea>
+
+        </div>
       `,
       showCancelButton: true,
       confirmButtonText: 'Enviar consulta',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: '#6C3483',
+      confirmButtonColor: '#C0392B',
       focusConfirm: false,
+      width: '460px',
+      padding: '28px',
+      customClass: {
+        popup: 'sangreya-consulta-modal',
+        title: 'sangreya-consulta-titulo',
+        confirmButton: 'sangreya-consulta-confirmar',
+        cancelButton: 'sangreya-consulta-cancelar'
+      },
+      buttonsStyling: false,
 
       preConfirm: () => {
         const asunto = (

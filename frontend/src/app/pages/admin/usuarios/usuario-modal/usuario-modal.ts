@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, Output, EventEmitter, OnChanges } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UsuarioService } from '../../../../services/usuario/usuario.service';
 import Swal from 'sweetalert2';
@@ -23,7 +23,8 @@ export class UsuarioModal implements OnChanges {
 
   constructor(
     private fb: FormBuilder,
-    private usuarioService: UsuarioService
+    private usuarioService: UsuarioService,
+    private changeDetector: ChangeDetectorRef,
   ) {
     this.editForm = this.fb.group({
       nombre: ['', Validators.required],
@@ -64,6 +65,7 @@ export class UsuarioModal implements OnChanges {
       next: () => {
 
         this.cargando = false;
+        this.changeDetector.markForCheck();
 
         Swal.fire({
           icon: 'success',
@@ -78,6 +80,7 @@ export class UsuarioModal implements OnChanges {
       error: () => {
         this.cargando = false;
         this.error = 'Error al guardar los cambios.';
+        this.changeDetector.markForCheck();
       }
     });
   }
@@ -87,6 +90,7 @@ export class UsuarioModal implements OnChanges {
     this.usuarioService.eliminarUsuario(this.usuario.id).subscribe({
       next: () => {
         this.cargando = false;
+        this.changeDetector.markForCheck();
         Swal.fire({
           icon: 'success',
           title: 'Usuario eliminado',
@@ -99,6 +103,7 @@ export class UsuarioModal implements OnChanges {
       error: () => {
         this.cargando = false;
         this.error = 'No se pudo eliminar la cuenta.';
+        this.changeDetector.markForCheck();
       }
     });
   }

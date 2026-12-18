@@ -25,17 +25,6 @@
     color: var(--text-mid, #777);
 }
 
-.btn-actualizar {
-    border: none;
-    border-radius: 8px;
-    padding: 11px 20px;
-    background: var(--red, #a92735);
-    color: white;
-    cursor: pointer;
-}
-
-/* RESUMEN */
-
 .resumen-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -203,8 +192,7 @@
     cursor: pointer;
 }
 
-.btn-envio-masivo:hover,
-.btn-actualizar:hover {
+.btn-envio-masivo:hover {
     filter: brightness(.92);
 }
 
@@ -540,6 +528,24 @@
 }
 
 /* RESPONSIVE: TABLETS Y MÓVILES */
+
+.estado-mensajes button,
+.estado-historial button,
+.estado-destinatarios button {
+    margin-left: 10px;
+    padding: 8px 12px;
+    border: 1px solid currentColor;
+    border-radius: 7px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.estado-historial.error,
+.estado-destinatarios.error {
+    color: #b3261e;
+}
 
 @media (max-width: 768px) {
     .mensajeria-admin {

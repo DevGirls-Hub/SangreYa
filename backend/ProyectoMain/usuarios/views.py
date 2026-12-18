@@ -6,13 +6,21 @@ from rest_framework.views import APIView
 from .models import Usuario, RolChoices
 from .serializers import (
     CustomTokenObtainPairSerializer,
-    RecuperarPasswordSerializer,
+    RestablecerPasswordSerializer,
+    SolicitarRecuperacionSerializer,
     UsuarioSerializer,
 )
 from rest_framework_simplejwt.views import TokenObtainPairView
 from usuarios.permissions import EsAdministradorOSiMismo
-from usuarios.session_security import change_password_and_revoke_sessions
-from usuarios.throttles import LoginAttemptThrottle, PasswordRecoveryThrottle
+from usuarios.password_reset import (
+    confirm_password_reset,
+    request_password_reset,
+)
+from usuarios.throttles import (
+    LoginAttemptThrottle,
+    PasswordRecoveryThrottle,
+    PasswordResetConfirmThrottle,
+)
 
 class UsuarioQuerysetMixin:
     permission_classes = [EsAdministradorOSiMismo]
@@ -80,21 +88,27 @@ class RecuperarPasswordView(APIView):
     throttle_classes = [PasswordRecoveryThrottle]
 
     def post(self, request):
-        serializer = RecuperarPasswordSerializer(data=request.data)
+        serializer = SolicitarRecuperacionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        email = serializer.validated_data['email']
-        password = serializer.validated_data['password']
-        usuario = Usuario.objects.filter(email__iexact=email).first()
+        mensaje = request_password_reset(serializer.validated_data['email'])
+        return Response({'message': mensaje})
 
-        if usuario:
-            change_password_and_revoke_sessions(usuario, password)
 
+class RestablecerPasswordView(APIView):
+    permission_classes = [AllowAny]
+    throttle_classes = [PasswordResetConfirmThrottle]
+
+    def post(self, request):
+        serializer = RestablecerPasswordSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        confirm_password_reset(
+            uid=serializer.validated_data['uid'],
+            token=serializer.validated_data['token'],
+            password=serializer.validated_data['password'],
+        )
         return Response({
-            'message': (
-                'Si existe una cuenta asociada a ese email, la contraseña fue '
-                'actualizada. Ya podés intentar iniciar sesión.'
-            )
+            'message': 'La contraseña fue actualizada. Ya podés iniciar sesión.'
         })
 
 class CustomTokenObtainPairView(TokenObtainPairView):

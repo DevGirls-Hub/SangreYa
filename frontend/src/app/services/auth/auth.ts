@@ -1,12 +1,9 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { HttpBackend, HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import {
-  LoginPayload,
-  RecuperarPasswordPayload,
-  RegistroPayload,
-  TokenResponse,
-} from '../../models/auth.model';
+import { LoginPayload, RecuperarPasswordPayload, RegistroPayload, RestablecerPasswordPayload, TokenResponse,} from '../../models/auth.model';
+import { environment } from '../../../environments/environment';
+
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -15,7 +12,7 @@ export class AuthService {
 
   isAuthenticated = signal<boolean>(this.checkToken());
 
-  private readonly apiUrl = 'https://irinap34.pythonanywhere.com';
+  private readonly apiUrl = environment.apiUrl;
   private readonly http = new HttpClient(inject(HttpBackend));
 
   constructor() {}
@@ -39,6 +36,15 @@ export class AuthService {
   ): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(
       `${this.apiUrl}/usuarios/recuperar-password/`,
+      payload,
+    );
+  }
+
+  restablecerPassword(
+    payload: RestablecerPasswordPayload,
+  ): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(
+      `${this.apiUrl}/usuarios/restablecer-password/`,
       payload,
     );
   }

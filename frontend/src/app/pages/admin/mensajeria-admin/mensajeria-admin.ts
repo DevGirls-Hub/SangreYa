@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -26,6 +26,8 @@ export class MensajeriaAdmin implements OnInit {
 
   conversaciones: Conversacion[] = [];
   resumen: ResumenMensajeria | null = null;
+  cargandoResumen = true;
+  errorResumen = '';
 
   cargando = true;
   error = '';
@@ -47,6 +49,7 @@ export class MensajeriaAdmin implements OnInit {
   contenidoMasivo = '';
 
   cargandoUsuarios = false;
+  errorUsuarios = '';
   enviandoMasivo = false;
 
   categorias: CategoriaConversacion[] = [
@@ -64,10 +67,12 @@ export class MensajeriaAdmin implements OnInit {
   mostrarHistorial = false;
   historialEnvios: RespuestaHistorialEnvios['envios'] = [];
   cargandoHistorial = false;
+  errorHistorial = '';
 
   constructor(
     private mensajeriaService: MensajeriaService,
     private usuarioService: UsuarioService,
+    private changeDetector: ChangeDetectorRef,
   ) { }
 
   ngOnInit(): void {
@@ -77,25 +82,34 @@ export class MensajeriaAdmin implements OnInit {
   cargarDatos(): void {
     this.cargando = true;
     this.error = '';
+    this.cargandoResumen = true;
+    this.errorResumen = '';
 
     this.mensajeriaService.obtenerConversaciones().subscribe({
       next: (respuesta) => {
         this.conversaciones = respuesta;
         this.cargando = false;
+        this.changeDetector.markForCheck();
       },
       error: (error) => {
         console.error('Error al cargar conversaciones:', error);
         this.error = 'No se pudieron cargar las conversaciones.';
         this.cargando = false;
+        this.changeDetector.markForCheck();
       }
     });
 
     this.mensajeriaService.obtenerResumen().subscribe({
       next: (respuesta) => {
         this.resumen = respuesta;
+        this.cargandoResumen = false;
+        this.changeDetector.markForCheck();
       },
       error: (error) => {
         console.error('Error al cargar el resumen:', error);
+        this.cargandoResumen = false;
+        this.errorResumen = 'No se pudo cargar el resumen de mensajería.';
+        this.changeDetector.markForCheck();
       }
     });
   }
@@ -149,6 +163,7 @@ export class MensajeriaAdmin implements OnInit {
 
   cargarUsuariosDisponibles(): void {
     this.cargandoUsuarios = true;
+    this.errorUsuarios = '';
 
     this.usuarioService.getUsuarios().subscribe({
       next: (usuarios) => {
@@ -157,10 +172,13 @@ export class MensajeriaAdmin implements OnInit {
         );
 
         this.cargandoUsuarios = false;
+        this.changeDetector.markForCheck();
       },
       error: (error) => {
         console.error('Error al cargar usuarios:', error);
         this.cargandoUsuarios = false;
+        this.errorUsuarios = 'No se pudieron cargar los destinatarios.';
+        this.changeDetector.markForCheck();
 
         Swal.fire(
           'Error',
@@ -285,6 +303,7 @@ export class MensajeriaAdmin implements OnInit {
     }).subscribe({
       next: (respuesta: RespuestaEnvioMasivo) => {
         this.enviandoMasivo = false;
+        this.changeDetector.markForCheck();
 
         this.cerrarEnvioMasivo();
         this.cargarDatos();
@@ -299,6 +318,7 @@ export class MensajeriaAdmin implements OnInit {
         console.error('Error en envío masivo:', error);
 
         this.enviandoMasivo = false;
+        this.changeDetector.markForCheck();
 
         const detalle = error.error?.detail ||
           'No se pudo completar el envío masivo.';
@@ -322,21 +342,19 @@ export class MensajeriaAdmin implements OnInit {
 
   cargarHistorial(): void {
     this.cargandoHistorial = true;
+    this.errorHistorial = '';
 
     this.mensajeriaService.obtenerHistorialEnvios().subscribe({
       next: (respuesta: RespuestaHistorialEnvios) => {
         this.historialEnvios = respuesta.envios || [];
         this.cargandoHistorial = false;
+        this.changeDetector.markForCheck();
       },
       error: (error) => {
         console.error('Error al cargar historial:', error);
         this.cargandoHistorial = false;
-
-        Swal.fire(
-          'Error',
-          'No se pudo cargar el historial de envíos.',
-          'error'
-        );
+        this.errorHistorial = 'No se pudo cargar el historial de envíos.';
+        this.changeDetector.markForCheck();
       }
     });
   }

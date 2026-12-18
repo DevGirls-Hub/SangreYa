@@ -1,30 +1,15 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
-import {
-    Adjunto,
-    Conversacion,
-    CrearConversacionPayload,
-    CrearRecordatorioPayload,
-    EnvioMasivoPayload,
-    Mensaje,
-    Notificacion,
-    RespuestaEnvioMasivo,
-    RespuestaNotificaciones,
-    RespuestaRecordatorio,
-    ResumenMensajeria,
-    EnviarMensajePayload,
-    RespuestaHistorialEnvios
-} from '../../models/mensajeria.model';
+import { Adjunto, Conversacion, CrearConversacionPayload, CrearRecordatorioPayload, EnvioMasivoPayload, Mensaje, Notificacion, RespuestaEnvioMasivo, RespuestaNotificaciones, RespuestaRecordatorio, ResumenMensajeria, EnviarMensajePayload, RespuestaHistorialEnvios } from '../../models/mensajeria.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
     providedIn: 'root'
 })
 export class MensajeriaService {
 
-    private readonly apiUrl =
-        'https://irinap34.pythonanywhere.com/mensajeria/';
+    private readonly apiUrl = `${environment.apiUrl}/mensajeria/`;
 
     constructor(private http: HttpClient) { }
 

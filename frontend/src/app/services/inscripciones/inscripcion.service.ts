@@ -1,11 +1,8 @@
-
 import { Injectable } from '@angular/core';
-
 import { HttpClient } from '@angular/common/http';
-
 import { Observable } from 'rxjs';
-
 import { Campania } from '../../models/campania.model';
+import { environment } from '../../../environments/environment';
 
 export interface Inscripcion {
   id: number;
@@ -35,7 +32,7 @@ export interface InscripcionesCampaniaResponse {
 
 export class InscripcionService {
 
-  private apiUrl = 'https://irinap34.pythonanywhere.com';
+  private apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 

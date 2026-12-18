@@ -1,6 +1,7 @@
 <div class="admin-layout">
 
-    <button class="menu-toggle" (click)="toggleSidebar()">
+    <button class="menu-toggle" type="button" aria-label="Abrir menú de administración"
+        [attr.aria-expanded]="isSidebarOpen" (click)="toggleSidebar()">
 
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
             stroke-linecap="round" stroke-linejoin="round">
@@ -17,8 +18,10 @@
 
             <div class="brand">
 
-                <div class="brand-circle">
-                    S
+                <div class="brand-circle" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C12 2 6 10 6 14a6 6 0 0 0 12 0c0-4-6-12-6-12z" />
+                    </svg>
                 </div>
 
                 <div class="brand-text">
@@ -31,53 +34,61 @@
         </div>
 
 
-        <div class="notificaciones-admin">
-
-            <button type="button" class="btn-notificaciones" (click)="alternarNotificaciones()">
-                <span class="campanita">🔔</span>
-                <span>Notificaciones</span>
-
-                @if (cantidadNoLeidas > 0) {
-                <span class="contador-notificaciones">
-                    {{ cantidadNoLeidas }}
-                </span>
-                }
-            </button>
-
-            @if (mostrarNotificaciones) {
-            <div class="panel-notificaciones">
-
-                <div class="notificaciones-titulo">
-                    <strong>Notificaciones</strong>
-                    <span>{{ cantidadNoLeidas }} sin leer</span>
-                </div>
-
-                @if (notificaciones.length === 0) {
-                <p class="sin-notificaciones">
-                    No tenés notificaciones.
-                </p>
-                }
-
-                @for (notificacion of notificaciones; track notificacion.id) {
-                <button type="button" class="notificacion-item" [class.no-leida]="!notificacion.leida"
-                    (click)="abrirNotificacion(notificacion)">
-                    <strong>{{ notificacion.titulo }}</strong>
-                    <span>{{ notificacion.descripcion }}</span>
-                    <small>
-                        {{ notificacion.creada_en | date:'dd/MM/yyyy HH:mm' }}
-                    </small>
-                </button>
-                }
-
-            </div>
-            }
-
-        </div>
-
-
         <nav class="sidebar-nav">
 
-            <a routerLink="/admin/dashboard" routerLinkActive="active-link">
+            <div class="notificaciones-admin">
+                <button
+                    type="button"
+                    class="btn-notificaciones"
+                    [attr.aria-expanded]="mostrarNotificaciones"
+                    aria-controls="admin-notifications-panel"
+                    (click)="alternarNotificaciones()"
+                >
+                    <svg class="icon-notificaciones" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                        <path d="M10 21h4" />
+                    </svg>
+                    <span>Notificaciones</span>
+                    @if (cantidadNoLeidas > 0) {
+                    <span class="contador-notificaciones">{{ cantidadNoLeidas }}</span>
+                    }
+                </button>
+
+                @if (mostrarNotificaciones) {
+                <div class="panel-notificaciones" id="admin-notifications-panel">
+                    <div class="notificaciones-titulo">
+                        <strong>Notificaciones</strong>
+                        <span>{{ cantidadNoLeidas }} sin leer</span>
+                    </div>
+
+                    @if (errorNotificaciones) {
+                    <p class="sin-notificaciones error" role="alert">
+                        {{ errorNotificaciones }}
+                        <button type="button" (click)="cargarNotificaciones()">Reintentar</button>
+                    </p>
+                    } @else if (notificaciones.length === 0) {
+                    <p class="sin-notificaciones">No tenés notificaciones.</p>
+                    }
+
+                    @for (notificacion of notificaciones; track notificacion.id) {
+                    <button
+                        type="button"
+                        class="notificacion-item"
+                        [class.no-leida]="!notificacion.leida"
+                        (click)="abrirNotificacion(notificacion)"
+                    >
+                        <strong>{{ notificacion.titulo }}</strong>
+                        <span>{{ notificacion.descripcion }}</span>
+                        <small>{{ notificacion.creada_en | date:'dd/MM/yyyy HH:mm' }}</small>
+                    </button>
+                    }
+                </div>
+                }
+            </div>
+
+            <a routerLink="/admin/dashboard" routerLinkActive="active-link" (click)="cerrarSidebar()">
 
                 <span>Dashboard</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -87,7 +98,7 @@
 
             </a>
 
-            <a routerLink="/admin/campanias" routerLinkActive="active-link">
+            <a routerLink="/admin/campanias" routerLinkActive="active-link" (click)="cerrarSidebar()">
 
                 <span>Campañas</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -97,7 +108,7 @@
 
             </a>
 
-            <a routerLink="/admin/usuarios" routerLinkActive="active-link">
+            <a routerLink="/admin/usuarios" routerLinkActive="active-link" (click)="cerrarSidebar()">
 
                 <span>Usuarios</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -111,7 +122,7 @@
 
             </a>
 
-            <a routerLink="/admin/inscripciones" routerLinkActive="active-link">
+            <a routerLink="/admin/inscripciones" routerLinkActive="active-link" (click)="cerrarSidebar()">
                 <span>Inscripciones</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">
@@ -120,7 +131,7 @@
                 </svg>
             </a>
 
-            <a routerLink="/admin/contactos" routerLinkActive="active-link">
+            <a routerLink="/admin/contactos" routerLinkActive="active-link" (click)="cerrarSidebar()">
                 <span>Contactos</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">
@@ -129,7 +140,7 @@
                 </svg>
             </a>
 
-            <a routerLink="/admin/mensajeria" routerLinkActive="active-link">
+            <a routerLink="/admin/mensajeria" routerLinkActive="active-link" (click)="cerrarSidebar()">
                 <span>Mensajería</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">

@@ -22,11 +22,16 @@
     </div>
 
     @if (cargando) {
-    <div class="estado-pagina">Cargando conversación...</div>
+    <div class="estado-pagina" role="status" aria-live="polite">Cargando conversación...</div>
     }
 
     @else if (error) {
-    <div class="estado-pagina error">{{ error }}</div>
+    <div class="estado-pagina error" role="alert">
+        <p>{{ error }}</p>
+        <button type="button" class="btn-reintentar" (click)="cargarConversacion()">
+            Reintentar
+        </button>
+    </div>
     }
 
     @else if (conversacion) {

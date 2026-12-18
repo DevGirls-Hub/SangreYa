@@ -9,9 +9,12 @@
   </header>
 
   @if (cargando()) {
-    <p class="estado">Cargando tus inscripciones...</p>
+    <p class="estado" role="status" aria-live="polite">Cargando tus inscripciones...</p>
   } @else if (error()) {
-    <p class="estado estado--error">{{ error() }}</p>
+    <div class="estado estado--error" role="alert">
+      {{ error() }}
+      <button type="button" (click)="cargar()">Reintentar</button>
+    </div>
   } @else if (inscripciones(); as datos) {
     <section class="inscripciones-seccion">
       <div class="seccion-titulo">
@@ -26,14 +29,14 @@
           <article class="inscripcion-card">
             <div class="card-topline">
               <span class="estado-badge">{{ inscripcion.campania.estado_calculado }}</span>
-              <span>{{ inscripcion.campania.fecha_inicio | date:'dd/MM/yyyy' }}</span>
+              <span>{{ inscripcion.campania.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</span>
             </div>
             <h3>{{ inscripcion.campania.titulo }}</h3>
             <p class="ubicacion">{{ inscripcion.campania.ubicacion }}</p>
             <p class="fechas">
-              {{ inscripcion.campania.fecha_inicio | date:'dd/MM/yyyy' }}
+              {{ inscripcion.campania.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}
               al
-              {{ inscripcion.campania.fecha_fin | date:'dd/MM/yyyy' }}
+              {{ inscripcion.campania.fecha_fin | date:'dd/MM/yyyy':'UTC' }}
             </p>
             @if (inscripcion.campania.centro_salud_detalle; as centro) {
               <p class="centro">{{ centro.nombre }}</p>
@@ -69,7 +72,7 @@
               <p>{{ inscripcion.campania.ubicacion }}</p>
             </div>
             <div class="historica-fecha">
-              <span>{{ inscripcion.campania.fecha_inicio | date:'dd/MM/yyyy' }}</span>
+              <span>{{ inscripcion.campania.fecha_inicio | date:'dd/MM/yyyy':'UTC' }}</span>
               <strong>{{ inscripcion.campania.estado_calculado }}</strong>
             </div>
           </article>

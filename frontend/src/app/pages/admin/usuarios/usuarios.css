@@ -47,6 +47,27 @@ h1 {
   font-size: 40px;
 }
 
+.estado {
+  padding: 18px;
+  border-radius: 12px;
+  background: white;
+  color: #555;
+}
+
+.estado--error {
+  color: #a92735;
+}
+
+.estado button {
+  margin-left: 12px;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 
 .barra-superior {
   background: white;
@@ -180,11 +201,39 @@ h1 {
 
 @media (max-width: 768px) {
 
+  .contenedor-principal {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 6vw, 40px);
+  }
+
+  .card-estadistica {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .barra-superior {
+    padding: 16px;
+  }
+
+  .buscador {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .buscador input {
+    min-width: 0;
+  }
+
   .tabla-header {
     display: none;
   }
 
   .usuario-card {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -197,10 +246,46 @@ h1 {
     width: 100%;
   }
 
+  .perfil,
+  .perfil > div {
+    min-width: 0;
+  }
+
+  .perfil > div,
+  .contacto p {
+    overflow-wrap: anywhere;
+  }
+
   .acciones {
     flex-wrap: wrap;
   }
 
+}
+
+@media (max-width: 480px) {
+  .contenedor-principal {
+    padding: 16px 12px;
+  }
+
+  .card-estadistica {
+    padding: 20px;
+  }
+
+  .card-estadistica h2 {
+    font-size: 40px;
+  }
+
+  .card-estadistica p {
+    font-size: 16px;
+  }
+
+  .barra-superior {
+    padding: 12px;
+  }
+
+  .usuario-card {
+    padding: 18px 14px;
+  }
 }
 
 .btn-ver      { background: #EBF5FB; color: #185FA5; }

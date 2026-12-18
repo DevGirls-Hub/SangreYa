@@ -1,8 +1,8 @@
 <section class="chat-page">
 
     @if (cargando()) {
-    <div class="chat-estado">
-        <div class="spinner-border" role="status"></div>
+    <div class="chat-estado" role="status" aria-live="polite">
+        <div class="spinner-border" aria-hidden="true"></div>
         <p>Cargando conversación...</p>
     </div>
     } @else if (error()) {

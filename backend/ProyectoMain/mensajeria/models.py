@@ -45,7 +45,7 @@ class Conversacion(models.Model):
         choices=EstadoConversacion.choices,
         default=EstadoConversacion.ABIERTA,
     )
-    
+
     solicitud_reapertura = models.BooleanField(default=False)
 
     creada_por = models.ForeignKey(
@@ -68,6 +68,8 @@ class Conversacion(models.Model):
     class Meta:
         db_table = 'mensajeria_conversaciones'
         ordering = ['-actualizada_en']
+        verbose_name = 'Conversación'
+        verbose_name_plural = 'Conversaciones'
 
     def __str__(self):
         return self.asunto
@@ -99,10 +101,12 @@ class Mensaje(models.Model):
         null=True,
         blank=True,
     )
-    
+
     class Meta:
         db_table = 'mensajeria_mensajes'
         ordering = ['fecha_envio']
+        verbose_name = 'Mensaje'
+        verbose_name_plural = 'Mensajes'
 
     def __str__(self):
         return f'Mensaje de {self.remitente} - {self.fecha_envio}'
@@ -132,6 +136,8 @@ class Adjunto(models.Model):
     class Meta:
         db_table = 'mensajeria_adjuntos'
         ordering = ['fecha_subida']
+        verbose_name = 'Adjunto'
+        verbose_name_plural = 'Adjuntos'
 
     def __str__(self):
         return self.nombre_original
@@ -181,6 +187,8 @@ class Notificacion(models.Model):
     class Meta:
         db_table = 'mensajeria_notificaciones'
         ordering = ['-creada_en']
+        verbose_name = 'Notificación'
+        verbose_name_plural = 'Notificaciones'
 
     def __str__(self):
         return f'{self.titulo} - {self.destinatario}'
@@ -230,11 +238,13 @@ class Recordatorio(models.Model):
     class Meta:
         db_table = 'mensajeria_recordatorios'
         ordering = ['-creado_en']
+        verbose_name = 'Recordatorio'
+        verbose_name_plural = 'Recordatorios'
 
     def __str__(self):
         return f'Recordatorio {self.tipo} - Mensaje {self.mensaje_id}'
-    
-    
+
+
     
 class EnvioMasivo(models.Model):
     administrador = models.ForeignKey(
@@ -259,6 +269,8 @@ class EnvioMasivo(models.Model):
     class Meta:
         db_table = 'mensajeria_envios_masivos'
         ordering = ['-creado_en']
+        verbose_name = 'Envío masivo'
+        verbose_name_plural = 'Envíos masivos'
 
     def __str__(self):
         return f'Envío masivo {self.id} - {self.asunto}'
@@ -294,6 +306,8 @@ class EnvioMasivoDestinatario(models.Model):
                 name='unique_usuario_por_envio_masivo',
             ),
         ]
+        verbose_name = 'Destinatario de envío masivo'
+        verbose_name_plural = 'Destinatarios de envíos masivos'
 
     def __str__(self):
         return f'{self.usuario} - Envío {self.envio_id}'

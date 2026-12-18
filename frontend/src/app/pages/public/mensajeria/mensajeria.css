@@ -8,7 +8,7 @@
 .mensajeria-header {
     display: flex;
     justify-content: space-between;
-    align-items: end;
+    align-items: flex-end;
     gap: 24px;
     margin-bottom: 36px;
 }
@@ -62,7 +62,7 @@
 .seccion-titulo {
     display: flex;
     justify-content: space-between;
-    align-items: end;
+    align-items: flex-end;
     margin-bottom: 16px;
 }
 
@@ -274,14 +274,14 @@
         flex-direction: column;
     }
 
-    .mensaje-no-leido {
-        display: inline-block;
-        padding: 5px 10px;
-        border-radius: 20px;
-        background-color: #fce8e8;
-        color: #a92735;
-        font-size: 12px;
-        font-weight: 600;
-    }
+}
 
+.mensaje-no-leido {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: #fce8e8;
+    color: #a92735;
+    font-size: 12px;
+    font-weight: 600;
 }
